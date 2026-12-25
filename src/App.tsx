@@ -285,19 +285,6 @@ export function App() {
                   <a className="channel-value" href={mailtoHref}>
                     {siteConfig.email}
                   </a>
-                  <div className="channel-actions">
-                    <a className="btn-primary" href={mailtoHref}>
-                      {t.contact.sendEmail}
-                    </a>
-                    <button
-                      type="button"
-                      className="btn-secondary"
-                      onClick={handleCopyEmail}
-                      aria-live="polite"
-                    >
-                      {copyLabel}
-                    </button>
-                  </div>
                 </div>
 
                 <div className="channel-row channel-divider">

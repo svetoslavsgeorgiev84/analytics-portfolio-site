@@ -735,13 +735,6 @@ button:focus-visible {
   text-decoration: underline;
 }
 
-.channel-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 4px;
-}
-
 .channel-link {
   font-size: 0.95rem;
   font-weight: 600;

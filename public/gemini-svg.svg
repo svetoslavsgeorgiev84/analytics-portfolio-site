@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Svetoslav Georgiev — Independent B2B Analytics Systems">
+  <defs>
+    <style>
+      .sans {
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      }
+      .mono {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+    </style>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1200" height="630" fill="#F8F9FA" />
+  <rect x="0" y="0" width="1200" height="8" fill="#1B4B72" />
+
+  
+  <g transform="translate(88 88) scale(1.25)">
+    <rect width="32" height="32" rx="6" fill="#1B4B72" />
+    <rect x="7" y="18" width="4" height="7" rx="1" fill="#FFFFFF" />
+    <rect x="14" y="12" width="4" height="13" rx="1" fill="#FFFFFF" />
+    <rect x="21" y="7" width="4" height="18" rx="1" fill="#FFFFFF" />
+  </g>
+  <text x="146" y="116" class="sans" font-size="24" font-weight="600" fill="#141A21">
+    Svetoslav Georgiev
+  </text>
+
+  
+  <text x="88" y="198" class="sans" font-size="16" font-weight="600" letter-spacing="1.4" fill="#1B4B72">
+    INDEPENDENT B2B ANALYTICS SYSTEMS
+  </text>
+
+  
+  <text x="88" y="272" class="sans" font-size="60" font-weight="700" letter-spacing="-1.4" fill="#141A21">
+    One client. One project.
+  </text>
+  <text x="88" y="344" class="sans" font-size="60" font-weight="700" letter-spacing="-1.4" fill="#1B4B72">
+    Full focus.
+  </text>
+
+  
+  <text x="88" y="408" class="sans" font-size="24" font-weight="400" fill="#4B5563">
+    Custom web-based analytics systems for production,
+  </text>
+  <text x="88" y="444" class="sans" font-size="24" font-weight="400" fill="#4B5563">
+    trade, and logistics — turning data into clear decisions.
+  </text>
+
+  
+  <g aria-hidden="true">
+    <line x1="902" y1="260" x2="1118" y2="260" stroke="#E5E9EE" stroke-width="1" />
+    <line x1="902" y1="322" x2="1118" y2="322" stroke="#E5E9EE" stroke-width="1" />
+    <line x1="902" y1="384" x2="1118" y2="384" stroke="#E5E9EE" stroke-width="1" />
+
+    <rect x="910" y="384" width="26" height="60" rx="4" fill="#DCE3EA" />
+    <rect x="954" y="348" width="26" height="96" rx="4" fill="#CBD5E1" />
+    <rect x="998" y="306" width="26" height="138" rx="4" fill="#B0C4D6" />
+    <rect x="1042" y="256" width="26" height="188" rx="4" fill="#5C85A8" />
+    <rect x="1086" y="200" width="26" height="244" rx="4" fill="#1B4B72" />
+
+    <line x1="902" y1="444" x2="1118" y2="444" stroke="#CBD5E1" stroke-width="1.5" />
+  </g>
+
+  
+  <line x1="88" y1="518" x2="1112" y2="518" stroke="#D6DCE2" stroke-width="1.5" />
+
+  <circle cx="93" cy="558" r="5" fill="#15573E" />
+  <text x="108" y="564" class="sans" font-size="18" font-weight="600" fill="#15573E">
+    Not seeking employment · 1 project at a time
+  </text>
+
+  <text x="1112" y="564" text-anchor="end" class="mono" font-size="17" font-weight="500" fill="#4B5563">
+    your-username.github.io/repo-name
+  </text>
+</svg>
