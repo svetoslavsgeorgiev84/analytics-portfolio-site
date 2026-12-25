@@ -267,8 +267,7 @@ button:focus-visible {
 }
 
 /* Buttons */
-.btn-primary,
-.btn-secondary {
+.btn-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -296,15 +295,6 @@ button:focus-visible {
   border-color: var(--accent-hover);
 }
 
-.btn-secondary {
-  background-color: var(--surface);
-  color: var(--text);
-  border: 1px solid var(--border-strong);
-}
-
-.btn-secondary:hover {
-  background-color: var(--surface-alt);
-}
 
 /* Grids & cards */
 .grid-3 {

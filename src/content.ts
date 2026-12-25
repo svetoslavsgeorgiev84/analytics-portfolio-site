@@ -203,7 +203,7 @@ export const content: Record<Locale, SiteContent> = {
         },
         {
           title: '3. Optional maintenance',
-          text: 'Asynchronous support with a limited monthly hour allowance (up to 3–4 h/month), handled outside the active slot.',
+          text: 'Limited asynchronous support (up to 3–4\u00A0h/month), handled outside the active slot.',
         },
       ],
       employmentNotice:
@@ -348,7 +348,7 @@ export const content: Record<Locale, SiteContent> = {
         },
         {
           title: '3. Опционална поддръжка',
-          text: 'Асинхронна поддръжка с ограничен обем часове (до 3–4 ч/месец), извън активния слот.',
+          text: 'Асинхронна поддръжка с ограничен обем (до 3–4\u00A0ч/месец), извън активния слот.',
         },
       ],
       employmentNotice:

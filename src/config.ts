@@ -23,8 +23,8 @@ export interface SiteConfig {
 }
 
 export const siteConfig: SiteConfig = {
-  siteUrl: 'https://svetoslavsgeorgiev84.github.io/analytics-site/',
-  email: 'contact@example.com',
+  siteUrl: 'https://svetoslavsgeorgiev84.github.io/analytics-portfolio-site/',
+  email: 'svetoslav.s.georgiev.84@gmail.com',
   linkedInUrl: 'https://www.linkedin.com/in/svetoslav-georgiev-1664b5420/',
   availabilityBadge: {
     en: 'Available slot: Q2 2027',
