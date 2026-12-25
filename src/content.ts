@@ -38,7 +38,12 @@ export interface SiteContent {
   process: {
     title: string;
     subtitle: string;
-    steps: readonly TitledItem[];
+    diagramLabel: string;
+    sources: readonly string[];
+    processing: TitledItem;
+    system: TitledItem;
+    outputs: readonly string[];
+    outcome: string;
   };
   demo: {
     badge: string;
@@ -113,29 +118,19 @@ export const content: Record<Locale, SiteContent> = {
     },
     process: {
       title: 'How it works',
-      subtitle: 'A clear five-step flow from existing files to usable decisions.',
-      steps: [
-        {
-          title: 'Data sources',
-          text: 'Existing spreadsheets, CSV exports, or operational logs.',
-        },
-        {
-          title: 'Processing & validation',
-          text: 'Cleaning, structure checks, and consistent business rules.',
-        },
-        {
-          title: 'Custom analytics system',
-          text: 'Focused web logic built around your exact KPIs.',
-        },
-        {
-          title: 'Visualization',
-          text: 'Calm, readable views, filters, and period comparisons.',
-        },
-        {
-          title: 'Management decisions',
-          text: 'Clear view of trends, costs, and priorities.',
-        },
-      ],
+      subtitle: 'Conceptual architecture — from existing business exports to clear decisions.',
+      diagramLabel: 'Conceptual system architecture',
+      sources: ['Excel / CSV', 'ERP exports', 'Files & databases'],
+      processing: {
+        title: 'Data processing & validation',
+        text: 'Importing, filtering, validation, and calculations',
+      },
+      system: {
+        title: 'Custom web analytics system',
+        text: 'Business logic and tailored analysis',
+      },
+      outputs: ['Charts', 'Tables', 'KPIs'],
+      outcome: 'Management decisions',
     },
     demo: {
       badge: 'Personal concept demo using synthetic data',
@@ -258,29 +253,19 @@ export const content: Record<Locale, SiteContent> = {
     },
     process: {
       title: 'Как работи',
-      subtitle: 'Чиста петстъпкова схема от наличните файлове до приложими решения.',
-      steps: [
-        {
-          title: 'Източници на данни',
-          text: 'Съществуващи таблици, CSV експорти или оперативни журнали.',
-        },
-        {
-          title: 'Обработка и валидация',
-          text: 'Изчистване, проверка на структурата и единни бизнес правила.',
-        },
-        {
-          title: 'Специализирана аналитична система',
-          text: 'Уеб логика, изградена около вашите ключови показатели.',
-        },
-        {
-          title: 'Визуализация',
-          text: 'Ясни екрани, филтри и сравнения по периоди.',
-        },
-        {
-          title: 'Управленски решения',
-          text: 'Ясна представа за тенденции, разходи и приоритети.',
-        },
-      ],
+      subtitle: 'Концептуална архитектура — от наличните бизнес експорти до ясни решения.',
+      diagramLabel: 'Концептуална архитектура на системата',
+      sources: ['Excel / CSV', 'ERP експорти', 'Файлове и бази'],
+      processing: {
+        title: 'Обработка и проверка на данните',
+        text: 'Импортиране, филтриране, валидация и изчисления',
+      },
+      system: {
+        title: 'Специализирана уеб система',
+        text: 'Бизнес логика и анализи',
+      },
+      outputs: ['Графики', 'Таблици', 'Показатели'],
+      outcome: 'Управленски решения',
     },
     demo: {
       badge: 'Лична концептуална демонстрация със синтетични данни',

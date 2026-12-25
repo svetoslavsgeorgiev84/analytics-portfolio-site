@@ -129,14 +129,50 @@ export function App() {
           <div className="container">
             <h2 className="section-title">{t.process.title}</h2>
             <p className="section-lead">{t.process.subtitle}</p>
-            <ol className="flow-grid">
-              {t.process.steps.map((step, index) => (
-                <li key={step.title} className="flow-step">
-                  <span className="flow-num">0{index + 1}</span>
-                  <h3 className="flow-title">{step.title}</h3>
-                  <p className="flow-text">{step.text}</p>
-                </li>
-              ))}
+            <ol className="arch-diagram" aria-label={t.process.diagramLabel}>
+              <li className="arch-level">
+                <ul className="arch-row-3">
+                  {t.process.sources.map((label) => (
+                    <li key={label} className="arch-node">
+                      <span className="arch-node-label">{label}</span>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+
+              <li className="arch-level">
+                <div className="arch-conn arch-conn-merge" aria-hidden="true" />
+                <div className="arch-node arch-node-single">
+                  <h3 className="arch-node-title">{t.process.processing.title}</h3>
+                  <p className="arch-node-text">{t.process.processing.text}</p>
+                </div>
+              </li>
+
+              <li className="arch-level">
+                <div className="arch-conn arch-conn-arrow" aria-hidden="true" />
+                <div className="arch-node arch-node-single arch-node-core">
+                  <h3 className="arch-node-title">{t.process.system.title}</h3>
+                  <p className="arch-node-text">{t.process.system.text}</p>
+                </div>
+              </li>
+
+              <li className="arch-level">
+                <div className="arch-conn arch-conn-split" aria-hidden="true" />
+                <ul className="arch-row-3">
+                  {t.process.outputs.map((label) => (
+                    <li key={label} className="arch-node">
+                      <span className="arch-node-label">{label}</span>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+
+              <li className="arch-level">
+                <div className="arch-conn arch-conn-merge" aria-hidden="true" />
+                <div className="arch-node arch-node-single arch-node-outcome">
+                  <h3 className="arch-node-title">{t.process.outcome}</h3>
+                </div>
+              </li>
             </ol>
           </div>
         </section>
