@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { siteConfig } from './config';
 import { content, type Locale } from './content';
 import { DemoMockup } from './components/DemoMockups';
@@ -17,12 +17,8 @@ function getInitialLocale(): Locale {
   return 'en';
 }
 
-type CopyState = 'idle' | 'copied' | 'failed';
-
 export function App() {
   const [locale, setLocale] = useState<Locale>(getInitialLocale);
-  const [copyState, setCopyState] = useState<CopyState>('idle');
-  const copyTimerRef = useRef<number | null>(null);
 
   const t = content[locale];
   const mailtoHref = `mailto:${siteConfig.email}?subject=${encodeURIComponent(
@@ -39,47 +35,14 @@ export function App() {
     }
   }, [locale, t.meta.title, t.meta.description]);
 
-  useEffect(() => {
-    return () => {
-      if (copyTimerRef.current !== null) {
-        window.clearTimeout(copyTimerRef.current);
-      }
-    };
-  }, []);
-
   const handleLocaleChange = (next: Locale) => {
     setLocale(next);
-    setCopyState('idle');
     try {
       window.localStorage.setItem(STORAGE_KEY, next);
     } catch {
       // Ignore storage access errors.
     }
   };
-
-  const handleCopyEmail = async () => {
-    if (copyTimerRef.current !== null) {
-      window.clearTimeout(copyTimerRef.current);
-    }
-
-    try {
-      await navigator.clipboard.writeText(siteConfig.email);
-      setCopyState('copied');
-    } catch {
-      setCopyState('failed');
-    }
-
-    copyTimerRef.current = window.setTimeout(() => {
-      setCopyState('idle');
-    }, 2500);
-  };
-
-  const copyLabel =
-    copyState === 'copied'
-      ? t.contact.copiedEmail
-      : copyState === 'failed'
-        ? t.contact.copyFailed
-        : t.contact.copyEmail;
 
   return (
     <>

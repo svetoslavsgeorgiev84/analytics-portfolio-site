@@ -64,10 +64,6 @@ export interface SiteContent {
     employmentNotice: string;
     directNote: string;
     emailLabel: string;
-    sendEmail: string;
-    copyEmail: string;
-    copiedEmail: string;
-    copyFailed: string;
     linkedInLabel: string;
     openLinkedIn: string;
   };
@@ -215,10 +211,6 @@ export const content: Record<Locale, SiteContent> = {
       directNote:
         'No contact form, no cookies, no tracking. Write directly in English or Bulgarian by email, or connect via LinkedIn.',
       emailLabel: 'Email',
-      sendEmail: 'Open email client',
-      copyEmail: 'Copy email',
-      copiedEmail: 'Copied',
-      copyFailed: 'Copy manually',
       linkedInLabel: 'LinkedIn',
       openLinkedIn: 'View LinkedIn profile',
     },
@@ -364,10 +356,6 @@ export const content: Record<Locale, SiteContent> = {
       directNote:
         'Без контактна форма, без бисквитки и без тракинг. Пишете директно по имейл (на английски или български) или се свържете през LinkedIn.',
       emailLabel: 'Имейл',
-      sendEmail: 'Отвори имейл клиент',
-      copyEmail: 'Копирай имейл',
-      copiedEmail: 'Копирано',
-      copyFailed: 'Копирайте ръчно',
       linkedInLabel: 'LinkedIn',
       openLinkedIn: 'Към LinkedIn профила',
     },
