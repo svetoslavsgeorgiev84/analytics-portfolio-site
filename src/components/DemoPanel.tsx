@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { MouseEvent } from 'react';
 import type { DemoPanelCopy, Locale } from '../content';
+import { IconChevronDown, IconRotateCcw } from './Icons';
 import {
   DEMO_DATA,
   DEMO_GROUPS,
@@ -259,6 +260,7 @@ export function DemoPanel({ copy, locale }: DemoPanelProps) {
             disabled={isDefaultFilter}
             onClick={handleReset}
           >
+            <IconRotateCcw size={14} />
             {copy.resetFilters}
           </button>
         </div>
@@ -583,7 +585,7 @@ export function DemoPanel({ copy, locale }: DemoPanelProps) {
                 }
                 aria-hidden="true"
               >
-                ▾
+                <IconChevronDown size={14} />
               </span>
             </button>
             {isTableOpen ? (

@@ -10,6 +10,19 @@ export interface TitledItem {
   text: string;
 }
 
+export interface LabeledItem {
+  label: string;
+  text: string;
+}
+
+export interface ProfileSegments {
+  before: string;
+  highlight1: string;
+  middle: string;
+  highlight2: string;
+  after: string;
+}
+
 export interface DemoPanelCopy {
   panelTitle: string;
   syntheticTag: string;
@@ -123,15 +136,15 @@ export interface SiteContent {
   };
   approach: {
     title: string;
-    profileText: string;
+    profile: ProfileSegments;
     phasesTitle: string;
     phases: readonly TitledItem[];
     capacityTitle: string;
-    capacityText: string;
+    capacityItems: readonly LabeledItem[];
     ipTitle: string;
-    ipText: string;
+    ipItems: readonly LabeledItem[];
     privacyTitle: string;
-    privacyText: string;
+    privacyItems: readonly TitledItem[];
   };
   contact: {
     title: string;
@@ -292,36 +305,77 @@ export const content: Record<Locale, SiteContent> = {
     },
     approach: {
       title: 'About me & working approach',
-      profileText:
-        'I am Svetoslav Georgiev — 8 years of experience as a web developer in a software company, combined with 1 year of hands-on experience in print and packaging production as a machine operator. That background lets me connect clean software architecture with how everyday operations actually generate data.',
-      phasesTitle: 'Four collaboration phases',
+      profile: {
+        before: 'I am Svetoslav Georgiev — ',
+        highlight1: '8 years of experience as a web developer',
+        middle: ' in a software company, combined with ',
+        highlight2: '1 year of hands-on experience in print and packaging production',
+        after: ' as a machine operator. That background lets me connect clean software architecture with how everyday operations actually generate data.',
+      },
+      phasesTitle: 'Collaboration phases',
       phases: [
         {
-          title: '1. Initial email exchange',
+          title: 'Initial email exchange',
           text: 'A brief written review of your goal, current exports, and whether a focused web tool fits.',
         },
         {
-          title: '2. Discovery & prototype',
+          title: 'Discovery & prototype',
           text: 'Source structure review, KPI selection, key screen mockups, and a written specification.',
         },
         {
-          title: '3. Fixed-scope build',
+          title: 'Fixed-scope build',
           text: 'Milestone-based MVP development with transparent progress and no surprise scope changes.',
         },
         {
-          title: '4. Handover & optional support',
+          title: 'Handover & optional support',
           text: 'Clean delivery with documentation, plus optional light asynchronous maintenance after launch.',
         },
       ],
       capacityTitle: 'Why one active project',
-      capacityText:
-        'I run one active development project at a time (1–2 projects per year, ~40–48 hours/month alongside my primary employment). You work directly with the person architecting and building the system — without handoffs or competing priorities. Light asynchronous support for completed projects (up to 3–4\u00A0h/month, 48–72 business-hour response) operates outside the active development slot.',
+      capacityItems: [
+        {
+          label: 'Capacity',
+          text: '1 active project at a time (~40\u2060–\u206048\u00A0h/month alongside primary employment).',
+        },
+        {
+          label: 'Direct work',
+          text: 'Work directly with the architect and builder — no handoffs or competing priorities.',
+        },
+        {
+          label: 'Post-launch',
+          text: 'Light async support (up to 3\u2060–\u20604\u00A0h/month, 48\u2060–\u206072 business-hour response) outside the active slot.',
+        },
+      ],
       ipTitle: 'Intellectual property',
-      ipText:
-        'After 100% payment, exclusive rights to your specific business logic, configurations, and visualizations (Foreground IP) transfer to you. My generic base core and reusable templates (Background IP) remain my property, with a perpetual license granted for your use.',
+      ipItems: [
+        {
+          label: 'Foreground IP',
+          text: 'After 100% payment, exclusive rights to your specific business logic, configurations, and visualizations transfer to you.',
+        },
+        {
+          label: 'Background IP',
+          text: 'Generic base core and reusable templates remain my property, with a perpetual license for your use.',
+        },
+      ],
       privacyTitle: 'Approach & privacy',
-      privacyText:
-        'I openly use modern AI tools and agents to accelerate architecture, coding, and testing — allowing a single developer to deliver within timelines and budgets typically requiring a small team. I use business AI plans backed by a guarantee that data is not used for model training and by a Data Processing Agreement (DPA). By default, development and testing rely on anonymized structures and synthetic data. Real business or personal data is processed only under an explicit written GDPR / sub-processor clause agreed with the client. Architecture, final review, quality, and accountability are 100% mine. Specific platforms are shared in writing via email or in a contract annex.',
+      privacyItems: [
+        {
+          title: 'AI-assisted workflow',
+          text: 'AI tools and agents accelerate architecture, coding, and testing so one developer delivers at small-team pace.',
+        },
+        {
+          title: 'Business plans & DPA',
+          text: 'Backed by a no-training guarantee and a Data Processing Agreement (DPA).',
+        },
+        {
+          title: 'Synthetic data by default',
+          text: 'Uses anonymized structures and synthetic data. Real data only under an explicit written GDPR / sub-processor clause.',
+        },
+        {
+          title: '100% accountability',
+          text: 'Architecture, final review, and quality are entirely mine. Specific platforms are shared via email or in a contract annex.',
+        },
+      ],
     },
     contact: {
       title: 'Engagement stages & contact',
@@ -495,36 +549,77 @@ export const content: Record<Locale, SiteContent> = {
     },
     approach: {
       title: 'За мен и подхода на работа',
-      profileText:
-        'Аз съм Светослав Георгиев — 8 години професионален опит като уеб разработчик в софтуерна компания и 1 година практически опит в печатното и опаковъчното производство като машинен оператор. Този опит ми помага да свързвам изчистената софтуерна архитектура с начина, по който ежедневните операции реално създават данни.',
-      phasesTitle: 'Четири фази на сътрудничество',
+      profile: {
+        before: 'Аз съм Светослав Георгиев — ',
+        highlight1: '8 години професионален опит като уеб разработчик',
+        middle: ' в софтуерна компания и ',
+        highlight2: '1 година практически опит в печатното и опаковъчното производство',
+        after: ' като машинен оператор. Този опит ми помага да свързвам изчистената софтуерна архитектура с начина, по който ежедневните операции реално създават данни.',
+      },
+      phasesTitle: 'Фази на сътрудничество',
       phases: [
         {
-          title: '1. Първоначален обмен по имейл',
+          title: 'Първоначален обмен по имейл',
           text: 'Кратък писмен преглед на целта, текущите файлове и дали специализиран уеб инструмент е подходящото решение.',
         },
         {
-          title: '2. Диагностика и прототип',
+          title: 'Диагностика и прототип',
           text: 'Анализ на структурата на данните, избор на KPI, макети на ключови екрани и писмена спецификация.',
         },
         {
-          title: '3. Изработка по фиксиран обхват',
+          title: 'Изработка по фиксиран обхват',
           text: 'Изпълнение на MVP на ясни етапи, с прозрачен напредък и без неочаквано разширяване на обхвата.',
         },
         {
-          title: '4. Предаване и опционална поддръжка',
+          title: 'Предаване и опционална поддръжка',
           text: 'Предаване с документация и опционална лека асинхронна поддръжка след старта.',
         },
       ],
       capacityTitle: 'Защо един активен проект',
-      capacityText:
-        'Работя по един активен развоен проект в даден момент (1–2 проекта годишно, ~40–48 ч/месец паралелно с основната ми работа). Комуникирате директно с човека, който проектира и изгражда системата — без посредници и без разделени приоритети. Леката асинхронна поддръжка на завършени проекти (до 3–4\u00A0ч/месец, реакция 48–72 работни часа) е допустима извън активния развоен слот.',
+      capacityItems: [
+        {
+          label: 'Капацитет',
+          text: '1 активен проект в даден момент (~40\u2060–\u206048\u00A0ч/месец паралелно с основната работа).',
+        },
+        {
+          label: 'Директна работа',
+          text: 'Работите директно с човека, който проектира и изгражда системата — без посредници и разделени приоритети.',
+        },
+        {
+          label: 'След старта',
+          text: 'Лека асинхронна поддръжка (до 3\u2060–\u20604\u00A0ч/месец, реакция 48\u2060–\u206072 работни часа) извън активния слот.',
+        },
+      ],
       ipTitle: 'Интелектуална собственост (IP)',
-      ipText:
-        'След 100% плащане изключителните права върху специфичната за вас бизнес логика, конфигурации и визуализации (Foreground IP) преминават към вас. Генеричното базово ядро и шаблоните (Background IP) остават моя собственост с безсрочен лиценз за ваше ползване.',
+      ipItems: [
+        {
+          label: 'Foreground IP',
+          text: 'След 100% плащане изключителните права върху специфичната бизнес логика, конфигурации и визуализации преминават към вас.',
+        },
+        {
+          label: 'Background IP',
+          text: 'Генеричното базово ядро и шаблоните остават моя собственост с безсрочен лиценз за ваше ползване.',
+        },
+      ],
       privacyTitle: 'Подход и поверителност',
-      privacyText:
-        'Открито използвам модерни AI инструменти и агенти за ускоряване на архитектурата, програмирането и тестването — това позволява един разработчик да достави система в срок и бюджет, обичайно изискващи малък екип. Използват се бизнес AI планове с гаранция, че данните не се използват за обучение на моделите, и споразумение за обработка на данни (DPA). По подразбиране разработката и тестовете се извършват върху обезличени структури и синтетични данни. Реални бизнес или лични данни се обработват единствено при изрична писмена GDPR / sub-processor клауза с клиента. Архитектурата, финалният преглед, качеството и отговорността са 100% мои. Конкретните платформи се предоставят писмено по имейл или в приложение към договора.',
+      privacyItems: [
+        {
+          title: 'Работа с AI',
+          text: 'AI инструменти и агенти ускоряват архитектурата, кода и тестовете — един разработчик доставя в срок и бюджет на малък екип.',
+        },
+        {
+          title: 'Бизнес планове и DPA',
+          text: 'Без обучение на модели върху данните и със споразумение за обработка на данни (DPA).',
+        },
+        {
+          title: 'Синтетични данни по подразбиране',
+          text: 'Работи се с обезличени структури и синтетични данни. Реални данни — само при изрична писмена GDPR / sub-processor клауза.',
+        },
+        {
+          title: '100% лична отговорност',
+          text: 'Архитектурата, финалният преглед и качеството са изцяло мои. Конкретните платформи се дават по имейл или в анекс.',
+        },
+      ],
     },
     contact: {
       title: 'Етапи на работа и контакт',

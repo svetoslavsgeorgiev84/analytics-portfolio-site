@@ -2,6 +2,14 @@ import { useEffect, useState } from 'react';
 import { siteConfig } from './config';
 import { content, type Locale } from './content';
 import { DemoPanel } from './components/DemoPanel';
+import {
+  IconExternalLink,
+  IconLayers,
+  IconMail,
+  IconShield,
+  IconTable,
+  IconTrendingUp,
+} from './components/Icons';
 
 const STORAGE_KEY = 'site-locale';
 
@@ -103,6 +111,7 @@ export function App() {
             <p className="hero-subtitle">{t.hero.subtitle}</p>
             <div className="hero-actions">
               <a className="btn-primary" href="#contact">
+                <IconMail size={16} />
                 {t.hero.cta}
               </a>
             </div>
@@ -114,12 +123,23 @@ export function App() {
           <div className="container">
             <h2 className="section-title">{t.problems.title}</h2>
             <div className="grid-3">
-              {t.problems.items.map((item) => (
-                <article key={item.title} className="card">
-                  <h3 className="card-title">{item.title}</h3>
-                  <p className="card-text">{item.text}</p>
-                </article>
-              ))}
+              {t.problems.items.map((item, index) => {
+                const ProblemIcon =
+                  index === 0
+                    ? IconTable
+                    : index === 1
+                      ? IconTrendingUp
+                      : IconLayers;
+                return (
+                  <article key={item.title} className="card">
+                    <h3 className="card-title card-title-icon">
+                      <ProblemIcon size={20} />
+                      <span>{item.title}</span>
+                    </h3>
+                    <p className="card-text">{item.text}</p>
+                  </article>
+                );
+              })}
             </div>
           </div>
         </section>
@@ -201,32 +221,66 @@ export function App() {
         <section id="approach" className="section">
           <div className="container">
             <h2 className="section-title">{t.approach.title}</h2>
-            <p className="prose-lead">{t.approach.profileText}</p>
+            <p className="prose-lead">
+              {t.approach.profile.before}
+              <strong className="profile-highlight">
+                {t.approach.profile.highlight1}
+              </strong>
+              {t.approach.profile.middle}
+              <strong className="profile-highlight">
+                {t.approach.profile.highlight2}
+              </strong>
+              {t.approach.profile.after}
+            </p>
 
             <h3 className="subsection-title">{t.approach.phasesTitle}</h3>
-            <div className="grid-2 phases-grid">
+            <ol className="phases-strip">
               {t.approach.phases.map((phase) => (
-                <article key={phase.title} className="card card-flat">
-                  <h4 className="card-title">{phase.title}</h4>
+                <li key={phase.title} className="phase-step">
+                  <h4 className="phase-title">{phase.title}</h4>
                   <p className="card-text">{phase.text}</p>
-                </article>
+                </li>
               ))}
-            </div>
+            </ol>
 
             <div className="grid-2 info-grid">
               <article className="info-block">
                 <h3 className="card-title">{t.approach.capacityTitle}</h3>
-                <p className="card-text">{t.approach.capacityText}</p>
+                <ul className="info-list">
+                  {t.approach.capacityItems.map((item) => (
+                    <li key={item.label} className="card-text">
+                      <strong className="info-label">{item.label}:</strong>{' '}
+                      {item.text}
+                    </li>
+                  ))}
+                </ul>
               </article>
               <article className="info-block">
                 <h3 className="card-title">{t.approach.ipTitle}</h3>
-                <p className="card-text">{t.approach.ipText}</p>
+                <ul className="info-list">
+                  {t.approach.ipItems.map((item) => (
+                    <li key={item.label} className="card-text">
+                      <strong className="info-label">{item.label}:</strong>{' '}
+                      {item.text}
+                    </li>
+                  ))}
+                </ul>
               </article>
             </div>
 
             <article className="privacy-box">
-              <h3 className="card-title">{t.approach.privacyTitle}</h3>
-              <p className="card-text">{t.approach.privacyText}</p>
+              <h3 className="card-title privacy-title">
+                <IconShield size={16} className="privacy-icon" />
+                {t.approach.privacyTitle}
+              </h3>
+              <div className="privacy-grid">
+                {t.approach.privacyItems.map((item) => (
+                  <div key={item.title} className="privacy-item">
+                    <h4 className="privacy-item-title">{item.title}</h4>
+                    <p className="card-text">{item.text}</p>
+                  </div>
+                ))}
+              </div>
             </article>
           </div>
         </section>
@@ -259,6 +313,7 @@ export function App() {
                 <div className="channel-row">
                   <span className="channel-label">{t.contact.emailLabel}</span>
                   <a className="channel-value" href={mailtoHref}>
+                    <IconMail size={16} />
                     {siteConfig.email}
                   </a>
                 </div>
@@ -271,7 +326,8 @@ export function App() {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    {t.contact.openLinkedIn} →
+                    {t.contact.openLinkedIn}
+                    <IconExternalLink size={15} />
                   </a>
                 </div>
               </div>
