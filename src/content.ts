@@ -10,6 +10,75 @@ export interface TitledItem {
   text: string;
 }
 
+export interface DemoPanelCopy {
+  panelTitle: string;
+  syntheticTag: string;
+  expandLabel: string;
+  expandAriaLabel: string;
+  closeLabel: string;
+  closeAriaLabel: string;
+  dialogAriaLabel: string;
+  filtersLabel: string;
+  periodLabel: string;
+  groupLabel: string;
+  lineLabel: string;
+  allOption: string;
+  periodPrefix: string;
+  groupPrefix: string;
+  linePrefix: string;
+  resetFilters: string;
+  countPrefix: string;
+  countSeparator: string;
+  countSuffix: string;
+  emptyState: string;
+  kpi: {
+    volumeLabel: string;
+    volumeUnit: string;
+    rateLabel: string;
+    rateUnit: string;
+    targetLabel: string;
+    setupLabel: string;
+    runHoursLabel: string;
+    setupHoursLabel: string;
+    hoursUnit: string;
+  };
+  subPeriodChart: {
+    title: string;
+    ariaLabel: string;
+    periodALegend: string;
+    periodBLegend: string;
+    targetLegend: string;
+    readoutHint: string;
+    batchesLabel: string;
+    unitsLabel: string;
+    rateLabel: string;
+    targetLabel: string;
+  };
+  groupChart: {
+    title: string;
+    ariaLabel: string;
+    targetLegend: string;
+    setupLabel: string;
+    volumeLabel: string;
+    rateUnit: string;
+  };
+  table: {
+    title: string;
+    caption: string;
+    batch: string;
+    subPeriod: string;
+    group: string;
+    line: string;
+    units: string;
+    setupMin: string;
+    ratePerHour: string;
+    status: string;
+    minutesUnit: string;
+    onTarget: string;
+    review: string;
+  };
+}
+
 export interface SiteContent {
   meta: {
     title: string;
@@ -50,6 +119,7 @@ export interface SiteContent {
     title: string;
     originNote: string;
     summary: readonly TitledItem[];
+    panel: DemoPanelCopy;
   };
   approach: {
     title: string;
@@ -134,9 +204,9 @@ export const content: Record<Locale, SiteContent> = {
     },
     demo: {
       badge: 'Personal concept demo using synthetic data',
-      title: 'DieCut Stats',
+      title: 'Sample analytics system',
       originNote:
-        'Created independently on my own initiative, in my personal time, and with my own resources. Every number, label, operation, and material category shown below is synthetic — no real company, machine, client, or order data is used.',
+        'No real company, machine, client, or order data is used — all figures are generated for illustration.',
       summary: [
         {
           title: 'Problem',
@@ -144,13 +214,81 @@ export const content: Record<Locale, SiteContent> = {
         },
         {
           title: 'What it tracks',
-          text: 'Weighted output speed, setup count and duration, batch-to-batch variance, and aggregated volume by generic material group and shift.',
+          text: 'Weighted output speed, setup count and duration, batch-to-batch variance, and aggregated volume by generic group and shift.',
         },
         {
           title: 'Value for management',
           text: 'Brings scattered records into one clear comparison view — reducing manual reporting time and highlighting where planning or process stability needs attention.',
         },
       ],
+      panel: {
+        panelTitle: 'Interactive overview',
+        syntheticTag: 'Synthetic data',
+        expandLabel: 'Fullscreen',
+        expandAriaLabel: 'Open in fullscreen',
+        closeLabel: 'Close',
+        closeAriaLabel: 'Exit fullscreen',
+        dialogAriaLabel: 'Fullscreen sample analytics dashboard',
+        filtersLabel: 'Dashboard filters',
+        periodLabel: 'Period',
+        groupLabel: 'Group',
+        lineLabel: 'Line',
+        allOption: 'All',
+        periodPrefix: 'Period',
+        groupPrefix: 'Group',
+        linePrefix: 'Line',
+        resetFilters: 'Reset',
+        countPrefix: 'Showing',
+        countSeparator: 'of',
+        countSuffix: 'batches',
+        emptyState: 'No batches match the current filters.',
+        kpi: {
+          volumeLabel: 'Total volume',
+          volumeUnit: 'units',
+          rateLabel: 'Weighted speed',
+          rateUnit: '/ h',
+          targetLabel: 'vs. target',
+          setupLabel: 'Setup share',
+          runHoursLabel: 'Run',
+          setupHoursLabel: 'Setup',
+          hoursUnit: 'h',
+        },
+        subPeriodChart: {
+          title: 'Weighted speed by sub-period (P1–P6)',
+          ariaLabel: 'Column chart comparing weighted output speed and target rate across sub-periods P1 to P6',
+          periodALegend: 'Period A',
+          periodBLegend: 'Period B',
+          targetLegend: 'Target rate',
+          readoutHint: 'Hover, tap, or focus a column to inspect values.',
+          batchesLabel: 'batches',
+          unitsLabel: 'units',
+          rateLabel: 'Rate',
+          targetLabel: 'Target',
+        },
+        groupChart: {
+          title: 'Performance by group (A–C)',
+          ariaLabel: 'Horizontal bars showing weighted speed versus target rate, setup share, and volume for groups A, B, and C',
+          targetLegend: 'Vertical marker = target rate',
+          setupLabel: 'Setup',
+          volumeLabel: 'Volume',
+          rateUnit: '/ h',
+        },
+        table: {
+          title: 'Latest matching batches (up to 10)',
+          caption: 'Latest matching batches for the selected filters',
+          batch: 'Batch',
+          subPeriod: 'Sub-period',
+          group: 'Group',
+          line: 'Line',
+          units: 'Units',
+          setupMin: 'Setup (min)',
+          ratePerHour: 'Rate / h',
+          status: 'Status',
+          minutesUnit: 'min',
+          onTarget: 'On target',
+          review: 'Review',
+        },
+      },
     },
     approach: {
       title: 'About me & working approach',
@@ -177,7 +315,7 @@ export const content: Record<Locale, SiteContent> = {
       ],
       capacityTitle: 'Why one active project',
       capacityText:
-        'I run one active development project at a time (1–2 projects per year, ~40–48 hours/month alongside my primary employment). You work directly with the person architecting and building the system — without handoffs or competing priorities. Light asynchronous support for completed projects (up to 3–4 hours/month, 48–72 business-hour response) operates outside the active development slot.',
+        'I run one active development project at a time (1–2 projects per year, ~40–48 hours/month alongside my primary employment). You work directly with the person architecting and building the system — without handoffs or competing priorities. Light asynchronous support for completed projects (up to 3–4\u00A0h/month, 48–72 business-hour response) operates outside the active development slot.',
       ipTitle: 'Intellectual property',
       ipText:
         'After 100% payment, exclusive rights to your specific business logic, configurations, and visualizations (Foreground IP) transfer to you. My generic base core and reusable templates (Background IP) remain my property, with a perpetual license granted for your use.',
@@ -198,7 +336,7 @@ export const content: Record<Locale, SiteContent> = {
         },
         {
           title: '3. Optional maintenance',
-          text: 'Limited asynchronous support (up to 3–4\u00A0h/month), handled outside the active slot.',
+          text: 'Light asynchronous support after launch, arranged outside the active development slot.',
         },
       ],
       employmentNotice:
@@ -269,9 +407,9 @@ export const content: Record<Locale, SiteContent> = {
     },
     demo: {
       badge: 'Лична концептуална демонстрация със синтетични данни',
-      title: 'DieCut Stats',
+      title: 'Примерна аналитична система',
       originNote:
-        'Създадена по моя инициатива, в свободното ми време и със собствени ресурси. Всички числа, етикети, операции и категории материали са синтетични — без реални данни за фирми, машини, клиенти или поръчки.',
+        'Без реални данни за фирми, машини, клиенти или поръчки — стойностите са генерирани изцяло за илюстрация.',
       summary: [
         {
           title: 'Проблем',
@@ -279,13 +417,81 @@ export const content: Record<Locale, SiteContent> = {
         },
         {
           title: 'Какво следи',
-          text: 'Претеглена скорост на работа, брой и продължителност на настройките, отклонения между партиди и обобщен обем по общи категории материали и смени.',
+          text: 'Претеглена скорост на работа, брой и продължителност на настройките, отклонения между партиди и обобщен обем по общи категории и смени.',
         },
         {
           title: 'Полза за ръководството',
           text: 'Събира разпръснатите записи в един ясен изглед за сравнение — спестява време за ръчно обобщаване и показва къде планирането или стабилността на процеса изискват внимание.',
         },
       ],
+      panel: {
+        panelTitle: 'Интерактивен преглед',
+        syntheticTag: 'Синтетични данни',
+        expandLabel: 'Цял екран',
+        expandAriaLabel: 'Отвори на цял екран',
+        closeLabel: 'Затвори',
+        closeAriaLabel: 'Изход от цял екран',
+        dialogAriaLabel: 'Интерактивен панел на цял екран',
+        filtersLabel: 'Филтри на панела',
+        periodLabel: 'Период',
+        groupLabel: 'Група',
+        lineLabel: 'Линия',
+        allOption: 'Всички',
+        periodPrefix: 'Период',
+        groupPrefix: 'Група',
+        linePrefix: 'Линия',
+        resetFilters: 'Изчисти',
+        countPrefix: 'Показани',
+        countSeparator: 'от',
+        countSuffix: 'партиди',
+        emptyState: 'Няма партиди за избраните филтри.',
+        kpi: {
+          volumeLabel: 'Общ обем',
+          volumeUnit: 'единици',
+          rateLabel: 'Претеглена скорост',
+          rateUnit: '/ ч',
+          targetLabel: 'спрямо цел',
+          setupLabel: 'Дял настройки',
+          runHoursLabel: 'Работа',
+          setupHoursLabel: 'Настройки',
+          hoursUnit: 'ч',
+        },
+        subPeriodChart: {
+          title: 'Претеглена скорост по подпериоди (P1–P6)',
+          ariaLabel: 'Колонна графика, сравняваща претеглената скорост и целевата скорост по подпериоди от P1 до P6',
+          periodALegend: 'Период A',
+          periodBLegend: 'Период B',
+          targetLegend: 'Целева скорост',
+          readoutHint: 'Посочете, докоснете или фокусирайте колона за детайли.',
+          batchesLabel: 'партиди',
+          unitsLabel: 'единици',
+          rateLabel: 'Скорост',
+          targetLabel: 'Цел',
+        },
+        groupChart: {
+          title: 'Резултати по групи (A–C)',
+          ariaLabel: 'Хоризонтални ленти с претеглена скорост спрямо целта, дял настройки и обем за групи A, B и C',
+          targetLegend: 'Вертикална черта = целева скорост',
+          setupLabel: 'Настройки',
+          volumeLabel: 'Обем',
+          rateUnit: '/ ч',
+        },
+        table: {
+          title: 'Последни съответстващи партиди (до 10)',
+          caption: 'Последни партиди според избраните филтри',
+          batch: 'Партида',
+          subPeriod: 'Подпериод',
+          group: 'Група',
+          line: 'Линия',
+          units: 'Единици',
+          setupMin: 'Настр. (мин)',
+          ratePerHour: 'Скор. / ч',
+          status: 'Статус',
+          minutesUnit: 'мин',
+          onTarget: 'В норма',
+          review: 'Преглед',
+        },
+      },
     },
     approach: {
       title: 'За мен и подхода на работа',
@@ -312,7 +518,7 @@ export const content: Record<Locale, SiteContent> = {
       ],
       capacityTitle: 'Защо един активен проект',
       capacityText:
-        'Работя по един активен развоен проект в даден момент (1–2 проекта годишно, ~40–48 ч/месец паралелно с основната ми работа). Комуникирате директно с човека, който проектира и изгражда системата — без посредници и без разделени приоритети. Леката асинхронна поддръжка на завършени проекти (до 3–4 ч/месец, реакция 48–72 работни часа) е допустима извън активния развоен слот.',
+        'Работя по един активен развоен проект в даден момент (1–2 проекта годишно, ~40–48 ч/месец паралелно с основната ми работа). Комуникирате директно с човека, който проектира и изгражда системата — без посредници и без разделени приоритети. Леката асинхронна поддръжка на завършени проекти (до 3–4\u00A0ч/месец, реакция 48–72 работни часа) е допустима извън активния развоен слот.',
       ipTitle: 'Интелектуална собственост (IP)',
       ipText:
         'След 100% плащане изключителните права върху специфичната за вас бизнес логика, конфигурации и визуализации (Foreground IP) преминават към вас. Генеричното базово ядро и шаблоните (Background IP) остават моя собственост с безсрочен лиценз за ваше ползване.',
@@ -333,7 +539,7 @@ export const content: Record<Locale, SiteContent> = {
         },
         {
           title: '3. Опционална поддръжка',
-          text: 'Асинхронна поддръжка с ограничен обем (до 3–4\u00A0ч/месец), извън активния слот.',
+          text: 'Лека асинхронна поддръжка след старта, по отделна уговорка извън активния проект.',
         },
       ],
       employmentNotice:

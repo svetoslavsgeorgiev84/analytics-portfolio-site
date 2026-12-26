@@ -1,15 +1,5 @@
 import type { LocalizedText } from './content';
 
-export type DemoSlotId = 'overview' | 'categories' | 'log';
-
-export interface DemoShotConfig {
-  id: DemoSlotId;
-  /** Leave empty to display the built-in synthetic placeholder mockup. */
-  imageSrc: string;
-  alt: LocalizedText;
-  caption: LocalizedText;
-}
-
 export interface SiteConfig {
   siteUrl: string;
   email: string;
@@ -17,7 +7,6 @@ export interface SiteConfig {
   availabilityBadge: LocalizedText;
   availabilityDetail: LocalizedText;
   emailSubject: LocalizedText;
-  demoShots: readonly DemoShotConfig[];
   /** Optional footer line (e.g., legal/registration note). Hidden when empty. */
   legalNote: LocalizedText;
 }
@@ -38,44 +27,6 @@ export const siteConfig: SiteConfig = {
     en: 'B2B analytics project inquiry',
     bg: 'Запитване за B2B аналитичен проект',
   },
-  demoShots: [
-    {
-      id: 'overview',
-      imageSrc: '',
-      alt: {
-        en: 'Synthetic period overview screen showing sample output volume, weighted speed, setup share, and period comparison bars.',
-        bg: 'Синтетичен екран за обобщение по период с примерни стойности за обем, претеглена скорост, дял на настройки и сравнителна графика.',
-      },
-      caption: {
-        en: 'Period overview (synthetic data)',
-        bg: 'Обобщение по период (синтетични данни)',
-      },
-    },
-    {
-      id: 'categories',
-      imageSrc: '',
-      alt: {
-        en: 'Synthetic breakdown table grouped by generic material groups and operation types.',
-        bg: 'Синтетична таблица с разбивка по обобщени категории материали и типове операции.',
-      },
-      caption: {
-        en: 'Category breakdown (synthetic data)',
-        bg: 'Разбивка по категории (синтетични данни)',
-      },
-    },
-    {
-      id: 'log',
-      imageSrc: '',
-      alt: {
-        en: 'Synthetic batch log with setup durations and variance statuses.',
-        bg: 'Синтетичен дневник на партиди с времетраене на настройки и статус на отклонение.',
-      },
-      caption: {
-        en: 'Setup & variance log (synthetic data)',
-        bg: 'Дневник на настройки и отклонения (синтетични данни)',
-      },
-    },
-  ],
   legalNote: {
     en: '',
     bg: '',

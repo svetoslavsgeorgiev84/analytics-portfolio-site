@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { siteConfig } from './config';
 import { content, type Locale } from './content';
-import { DemoMockup } from './components/DemoMockups';
+import { DemoPanel } from './components/DemoPanel';
 
 const STORAGE_KEY = 'site-locale';
 
@@ -177,7 +177,7 @@ export function App() {
           </div>
         </section>
 
-        {/* Section 4: DieCut Stats Demo */}
+        {/* Section 4: Sample analytics system demo */}
         <section id="demo" className="section section-alt">
           <div className="container">
             <span className="demo-badge">{t.demo.badge}</span>
@@ -193,30 +193,7 @@ export function App() {
               ))}
             </div>
 
-            <div className="demo-grid">
-              {siteConfig.demoShots.map((shot) => {
-                const imgSrc = shot.imageSrc.trim();
-                return (
-                  <figure key={shot.id} className="demo-card">
-                    <div className="demo-frame">
-                      {imgSrc ? (
-                        <img
-                          src={imgSrc}
-                          alt={shot.alt[locale]}
-                          loading="lazy"
-                          className="demo-img"
-                        />
-                      ) : (
-                        <DemoMockup variant={shot.id} locale={locale} />
-                      )}
-                    </div>
-                    <figcaption className="demo-caption">
-                      {shot.caption[locale]}
-                    </figcaption>
-                  </figure>
-                );
-              })}
-            </div>
+            <DemoPanel copy={t.demo.panel} locale={locale} />
           </div>
         </section>
 
