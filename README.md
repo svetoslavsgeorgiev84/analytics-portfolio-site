@@ -1,33 +1,31 @@
-# B2B Analytics Portfolio Site (EN / BG)
+# Analytics Portfolio Site
 
-Minimal static SPA built with React, TypeScript, Vite, and plain CSS. No backend, no cookies, no tracking.
+Minimalist bilingual (EN / BG) static SPA built with React, TypeScript, Vite, and plain CSS. No backend, no cookies, and no tracking.
 
-## Quick start
+**Live site:** https://svetoslavsgeorgiev84.github.io/analytics-portfolio-site/
 
-1. Install dependencies (creates `package-lock.json` needed by `npm ci` in GitHub Actions):
-   ```bash
-   npm install
-   ```
-2. Run locally:
-   ```bash
-   npm run dev
-   ```
-3. Typecheck and build:
-   ```bash
-   npm run build
-   ```
+## Project Structure
 
-## Configure before publishing
+- `src/config.ts` — contact links, availability text, `siteUrl`, and optional footer legal note
+- `src/content.ts` — EN / BG UI copy and section content
+- `src/components/DemoPanel.tsx` — interactive demo panel (filters, KPI cards, inline SVG + CSS charts, collapsible table up to 10 rows, CSS fullscreen mode)
+- `src/data/demoData.ts` — deterministic generator for 144 synthetic records (no real company or client data)
+- `src/styles.css` — light design system and responsive layout
+- `public/favicon.svg`, `public/og-preview.png` (1200×630) — static assets
+- `.github/workflows/deploy.yml` — automated GitHub Pages deployment
 
-- Edit `src/config.ts`: `siteUrl`, `email`, `linkedInUrl`, availability labels, optional `legalNote`, and future `DieCut Stats` screenshot paths (`./demo/...`).
-- Edit `index.html`: replace `<your-username>.github.io/<repo-name>` in `og:url` and `og:image` with the final absolute URL.
-- Add `public/og-preview.png` (`1200x630 px`) for LinkedIn previews.
-- Add synthetic screenshots to `public/demo/` and set `imageSrc` in `src/config.ts` when ready (built-in placeholder mockups render while `imageSrc` is empty).
+## Commands
 
-## Deploy to GitHub Pages
+```bash
+npm install
+npm run dev
+npm run typecheck
+npm run build
+npm run preview
+```
 
-1. Push the project (including `package-lock.json`) to the `main` branch of a GitHub repository.
-2. In **Settings → Pages → Build and deployment → Source**, select **GitHub Actions**.
-3. The workflow in `.github/workflows/deploy.yml` builds and publishes `./dist`.
+## Configuration
 
-Note: On a free GitHub plan, a GitHub Pages repository is public — keep only site code, synthetic demo data, and public contact info in it.
+- Update availability, contact links, and `siteUrl` in `src/config.ts`.
+- Edit English and Bulgarian copy in `src/content.ts`.
+- Pushing to `main` builds and deploys automatically via GitHub Actions.

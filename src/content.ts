@@ -342,7 +342,7 @@ export const content: Record<Locale, SiteContent> = {
       employmentNotice:
         'Not seeking employment. Available for 1 independent B2B analytics project at a time.',
       directNote:
-        'No contact form, no cookies, no tracking. Write directly in English or Bulgarian by email, or connect via LinkedIn.',
+        'Write directly by email, or connect via LinkedIn.',
       emailLabel: 'Email',
       linkedInLabel: 'LinkedIn',
       openLinkedIn: 'View LinkedIn profile',
@@ -545,7 +545,7 @@ export const content: Record<Locale, SiteContent> = {
       employmentNotice:
         'Не търся трудова заетост. Наличен съм за 1 независим B2B аналитичен проект в даден момент.',
       directNote:
-        'Без контактна форма, без бисквитки и без тракинг. Пишете директно по имейл (на английски или български) или се свържете през LinkedIn.',
+        'Пишете директно по имейл или се свържете през LinkedIn.',
       emailLabel: 'Имейл',
       linkedInLabel: 'LinkedIn',
       openLinkedIn: 'Към LinkedIn профила',
