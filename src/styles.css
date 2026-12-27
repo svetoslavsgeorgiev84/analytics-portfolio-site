@@ -220,7 +220,7 @@ button:focus-visible {
 
 .section-lead,
 .prose-lead {
-  max-width: 68ch;
+  max-width: 72ch;
   color: var(--text-muted);
   margin-bottom: 28px;
 }
