@@ -10,12 +10,7 @@ export interface TitledItem {
   text: string;
 }
 
-export interface LabeledItem {
-  label: string;
-  text: string;
-}
-
-export interface ProfileSegments {
+export interface HighlightedSegments {
   before: string;
   highlight1: string;
   middle: string;
@@ -110,7 +105,8 @@ export interface SiteContent {
   hero: {
     eyebrow: string;
     headline: string;
-    subtitle: string;
+    mission: string;
+    industries: string;
     cta: string;
   };
   problems: {
@@ -132,30 +128,28 @@ export interface SiteContent {
     title: string;
     originNote: string;
     summary: readonly TitledItem[];
+    insight: { title: string; text: HighlightedSegments };
     panel: DemoPanelCopy;
   };
   approach: {
     title: string;
-    profile: ProfileSegments;
+    profile: HighlightedSegments;
+    profileDetail: string;
     phasesTitle: string;
     phases: readonly TitledItem[];
-    capacityTitle: string;
-    capacityItems: readonly LabeledItem[];
-    ipTitle: string;
-    ipItems: readonly LabeledItem[];
+    benefitsTitle: string;
+    benefits: readonly TitledItem[];
     privacyTitle: string;
     privacyItems: readonly TitledItem[];
   };
   contact: {
     title: string;
-    stages: readonly TitledItem[];
+    invitation: string;
     employmentNotice: string;
-    directNote: string;
     emailLabel: string;
     linkedInLabel: string;
     openLinkedIn: string;
   };
-  footer: string;
 }
 
 export const content: Record<Locale, SiteContent> = {
@@ -178,39 +172,40 @@ export const content: Record<Locale, SiteContent> = {
     hero: {
       eyebrow: 'Independent B2B Analytics Systems',
       headline: 'One client. One project. Full focus.',
-      subtitle:
-        'Custom web-based business analytics systems for production, trade, and logistics — turning operational data into clear management decisions, without heavy ERP licenses or lengthy rollouts.',
-      cta: 'Send an email inquiry',
+      mission:
+        'I help small and medium-sized businesses make better use of the data they already have through tailored analytics tools designed around their actual workflows.',
+      industries: 'Manufacturing · Trade · Logistics',
+      cta: 'View the demo',
     },
     problems: {
       title: 'Problems I solve',
       items: [
         {
-          title: 'End of manual Excel chaos',
-          text: 'Bring scattered exports and recurring spreadsheets into one structured, repeatable workflow instead of rebuilding reports before every meeting.',
+          title: 'Less manual processing',
+          text: 'Combining data from multiple spreadsheets and systems and automating recurring reports.',
         },
         {
-          title: 'Clear visibility into variances',
-          text: 'Track efficiency, bottlenecks, and profitability across periods, operations, and categories with metrics tailored to how your business runs.',
+          title: 'Clear metrics and variances',
+          text: 'Comparing results across periods, operations, and product groups against defined targets and standards.',
         },
         {
-          title: 'No heavy ERP overhead',
-          text: 'Focused web tools built for your exact reporting needs — without large licensing commitments, months of configuration, or unused modules.',
+          title: 'A solution tailored to your workflow',
+          text: 'A dedicated analytics tool that complements your existing systems and reflects how your business operates.',
         },
       ],
     },
     process: {
       title: 'How it works',
-      subtitle: 'Conceptual architecture — from existing business exports to clear decisions.',
+      subtitle: 'From the data you already have to the information you need for management decisions.',
       diagramLabel: 'Conceptual system architecture',
       sources: ['Excel / CSV', 'ERP exports', 'Files & databases'],
       processing: {
         title: 'Data processing & validation',
-        text: 'Importing, filtering, validation, and calculations',
+        text: 'Import, validation, and calculations',
       },
       system: {
-        title: 'Custom web analytics system',
-        text: 'Business logic and tailored analysis',
+        title: 'Custom business analytics system',
+        text: 'Business logic and analysis',
       },
       outputs: ['Charts', 'Tables', 'KPIs'],
       outcome: 'Management decisions',
@@ -219,21 +214,27 @@ export const content: Record<Locale, SiteContent> = {
       badge: 'Personal concept demo using synthetic data',
       title: 'Sample analytics system',
       originNote:
-        'No real company, machine, client, or order data is used — all figures are generated for illustration.',
+        'All data is generated for demonstration purposes. No real company, client, machine, or order data is used.',
       summary: [
         {
           title: 'Problem',
-          text: 'Operational logs kept across separate spreadsheets make it slow to compare throughput, setup overhead, and category results across periods.',
+          text: 'Scattered production records make it difficult to compare productivity and setup times across production lines, products, and periods.',
         },
         {
           title: 'What it tracks',
-          text: 'Weighted output speed, setup count and duration, batch-to-batch variance, and aggregated volume by generic group and shift.',
-        },
-        {
-          title: 'Value for management',
-          text: 'Brings scattered records into one clear comparison view — reducing manual reporting time and highlighting where planning or process stability needs attention.',
+          text: 'Total volume, weighted production rate, variance from target, and setup time share by period, product group, and production line.',
         },
       ],
+      insight: {
+        title: 'Example management insight',
+        text: {
+          before: 'Across both periods, Line 02 runs at an ',
+          highlight1: '8.6% lower weighted production rate',
+          middle: ' for Group C products and requires ',
+          highlight2: 'approximately 15 additional minutes of setup per batch',
+          after: ' compared with Line 01.',
+        },
+      },
       panel: {
         panelTitle: 'Interactive overview',
         syntheticTag: 'Synthetic data',
@@ -304,104 +305,72 @@ export const content: Record<Locale, SiteContent> = {
       },
     },
     approach: {
-      title: 'About me & working approach',
+      title: 'About me and my approach',
       profile: {
-        before: 'I am Svetoslav Georgiev — ',
-        highlight1: '8 years of experience as a web developer',
-        middle: ' in a software company, combined with ',
-        highlight2: '1 year of hands-on experience in print and packaging production',
-        after: ' as a machine operator. That background lets me connect clean software architecture with how everyday operations actually generate data.',
+        before: 'I am Svetoslav Georgiev. I have ',
+        highlight1: 'eight years of professional experience in web development',
+        middle: ' and ',
+        highlight2: 'hands-on experience as a machine operator',
+        after: ' in print and packaging production.',
       },
+      profileDetail:
+        'This combination helps me understand both the technical side of software development and the day-to-day challenges of collecting, processing, and using production data.',
       phasesTitle: 'Collaboration phases',
       phases: [
         {
-          title: 'Initial email exchange',
-          text: 'A brief written review of your goal, current exports, and whether a focused web tool fits.',
+          title: 'Initial assessment',
+          text: 'We discuss your goals, available data, and workflow by email. If your existing tools are sufficient, I will let you know at this stage.',
         },
         {
-          title: 'Discovery & prototype',
-          text: 'Source structure review, KPI selection, key screen mockups, and a written specification.',
+          title: 'Discovery and prototype',
+          text: 'I analyse your data structure, we define the key metrics, and I prepare a prototype with a written specification.',
         },
         {
-          title: 'Fixed-scope build',
-          text: 'Milestone-based MVP development with transparent progress and no surprise scope changes.',
+          title: 'Development',
+          text: 'I build the system in agreed stages, with a clearly defined scope, timeline, and acceptance criteria.',
         },
         {
-          title: 'Handover & optional support',
-          text: 'Clean delivery with documentation, plus optional light asynchronous maintenance after launch.',
+          title: 'Handover and support',
+          text: 'System handover with documentation and agreed usage rights. Optional support is arranged separately.',
         },
       ],
-      capacityTitle: 'Why one active project',
-      capacityItems: [
+      benefitsTitle: 'Why one active project',
+      benefits: [
         {
-          label: 'Capacity',
-          text: '1 active project at a time (~40\u2060–\u206048\u00A0h/month alongside primary employment).',
+          title: 'Focus',
+          text: 'I take on one development project at a time to give your business process the attention it deserves.',
         },
         {
-          label: 'Direct work',
-          text: 'Work directly with the architect and builder — no handoffs or competing priorities.',
+          title: 'Direct communication',
+          text: 'You work directly with the person who analyses, designs, and builds your system.',
         },
         {
-          label: 'Post-launch',
-          text: 'Light async support (up to 3\u2060–\u20604\u00A0h/month, 48\u2060–\u206072 business-hour response) outside the active slot.',
-        },
-      ],
-      ipTitle: 'Intellectual property',
-      ipItems: [
-        {
-          label: 'Foreground IP',
-          text: 'After 100% payment, exclusive rights to your specific business logic, configurations, and visualizations transfer to you.',
-        },
-        {
-          label: 'Background IP',
-          text: 'Generic base core and reusable templates remain my property, with a perpetual license for your use.',
+          title: 'Support',
+          text: 'Limited paid asynchronous support is available after handover under a separate agreement.',
         },
       ],
-      privacyTitle: 'Approach & privacy',
+      privacyTitle: 'Approach and privacy',
       privacyItems: [
         {
-          title: 'AI-assisted workflow',
-          text: 'AI tools and agents accelerate architecture, coding, and testing so one developer delivers at small-team pace.',
+          title: 'Development and accountability',
+          text: 'I use AI tools to support development and testing. I remain responsible for architectural decisions, final review, and quality.',
         },
         {
-          title: 'Business plans & DPA',
-          text: 'Backed by a no-training guarantee and a Data Processing Agreement (DPA).',
-        },
-        {
-          title: 'Synthetic data by default',
-          text: 'Uses anonymized structures and synthetic data. Real data only under an explicit written GDPR / sub-processor clause.',
-        },
-        {
-          title: '100% accountability',
-          text: 'Architecture, final review, and quality are entirely mine. Specific platforms are shared via email or in a contract annex.',
+          title: 'Data handling',
+          text: 'I use synthetic data by default for demonstrations and development. Any processing of real client data is agreed upon in advance and subject to the applicable confidentiality and security arrangements.',
         },
       ],
     },
     contact: {
-      title: 'Engagement stages & contact',
-      stages: [
-        {
-          title: '1. Discovery & prototype',
-          text: 'Analysis of source files and exports, KPI definition, mockups of key screens, and a written specification.',
-        },
-        {
-          title: '2. MVP system',
-          text: 'Fixed scope and milestone-based payment. Investment is quoted after the discovery stage.',
-        },
-        {
-          title: '3. Optional maintenance',
-          text: 'Light asynchronous support after launch, arranged outside the active development slot.',
-        },
-      ],
+      title: 'Contact',
+      invitation:
+        'Is there a business process or report you would like to improve? Briefly describe the challenge and the data you have available.',
       employmentNotice:
-        'Not seeking employment. Available for 1 independent B2B analytics project at a time.',
-      directNote:
-        'Write directly by email, or connect via LinkedIn.',
+        'Not seeking employment. I work on one independent B2B project at a time.',
       emailLabel: 'Email',
       linkedInLabel: 'LinkedIn',
       openLinkedIn: 'View LinkedIn profile',
     },
-    footer: '© 2027 Svetoslav Georgiev. Static site — no cookies, no tracking.',
   },
   bg: {
     meta: {
@@ -422,38 +391,39 @@ export const content: Record<Locale, SiteContent> = {
     hero: {
       eyebrow: 'Независими B2B аналитични системи',
       headline: 'Един клиент. Един проект. Пълен фокус.',
-      subtitle:
-        'Специализирани уеб базирани бизнес аналитични системи за производство, търговия и логистика — за превръщане на оперативните данни в ясни управленски решения, без тежките лицензи и внедряване на голямо ERP.',
-      cta: 'Пишете по имейл',
+      mission:
+        'Помагам на малки и средни предприятия да използват по-ефективно данните, с които вече разполагат, чрез специализирани аналитични инструменти, съобразени с реалните им работни процеси.',
+      industries: 'Производство · Търговия · Логистика',
+      cta: 'Вижте демонстрацията',
     },
     problems: {
-      title: 'Какъв проблем решавам',
+      title: 'Какви проблеми решавам',
       items: [
         {
-          title: 'Край на ръчния Excel хаос',
-          text: 'Обединяване на разпръснати експорти и повтарящи се таблици в един подреден и предвидим процес, вместо ръчно сглобяване на справки преди всяка среща.',
+          title: 'По-малко ръчна обработка',
+          text: 'Обединяване на данни от различни таблици и системи и автоматизиране на повтарящи се справки.',
         },
         {
-          title: 'Видимост за отклонения и рентабилност',
-          text: 'Проследяване на ефективност, отклонения и рентабилност по периоди, операции и категории чрез показатели, съобразени с реалната работа.',
+          title: 'Ясни показатели и отклонения',
+          text: 'Сравняване на резултати по периоди, операции и продуктови групи спрямо зададени цели и норми.',
         },
         {
-          title: 'Без тежестта на голямо ERP',
-          text: 'Целенасочени уеб инструменти точно за нужните ви справки — без тежки лицензи, месеци на внедряване и неизползвани модули.',
+          title: 'Решение, съобразено с работния процес',
+          text: 'Специализиран аналитичен инструмент, който допълва използваните от вас системи и следва логиката на вашата работа.',
         },
       ],
     },
     process: {
       title: 'Как работи',
-      subtitle: 'Концептуална архитектура — от наличните бизнес експорти до ясни решения.',
+      subtitle: 'От данните, с които вече разполагате, до информацията, необходима за управленски решения.',
       diagramLabel: 'Концептуална архитектура на системата',
-      sources: ['Excel / CSV', 'ERP експорти', 'Файлове и бази'],
+      sources: ['Excel / CSV', 'ERP експорти', 'Файлове и бази данни'],
       processing: {
         title: 'Обработка и проверка на данните',
-        text: 'Импортиране, филтриране, валидация и изчисления',
+        text: 'Импортиране, проверка и изчисления',
       },
       system: {
-        title: 'Специализирана уеб система',
+        title: 'Специализирана аналитична система',
         text: 'Бизнес логика и анализи',
       },
       outputs: ['Графики', 'Таблици', 'Показатели'],
@@ -463,21 +433,27 @@ export const content: Record<Locale, SiteContent> = {
       badge: 'Лична концептуална демонстрация със синтетични данни',
       title: 'Примерна аналитична система',
       originNote:
-        'Без реални данни за фирми, машини, клиенти или поръчки — стойностите са генерирани изцяло за илюстрация.',
+        'Всички данни са генерирани за демонстрационни цели. Не са използвани реални данни за предприятия, клиенти, машини или поръчки.',
       summary: [
         {
           title: 'Проблем',
-          text: 'Оперативните записи, разделени в различни таблици, затрудняват бързото сравнение на производителност, времена за настройка и резултати по категории между периоди.',
+          text: 'Разпръснатите производствени записи затрудняват сравнението на производителността и времето за настройка между различни линии, продукти и периоди.',
         },
         {
           title: 'Какво следи',
-          text: 'Претеглена скорост на работа, брой и продължителност на настройките, отклонения между партиди и обобщен обем по общи категории и смени.',
-        },
-        {
-          title: 'Полза за ръководството',
-          text: 'Събира разпръснатите записи в един ясен изглед за сравнение — спестява време за ръчно обобщаване и показва къде планирането или стабилността на процеса изискват внимание.',
+          text: 'Общ обем, претеглена скорост, отклонение спрямо целевата скорост и дял на времето за настройка по периоди, продуктови групи и производствени линии.',
         },
       ],
+      insight: {
+        title: 'Примерен управленски извод',
+        text: {
+          before: 'За двата периода общо, при продуктите от група C Линия 02 работи с ',
+          highlight1: '8,6% по-ниска претеглена скорост',
+          middle: ' и изисква средно ',
+          highlight2: 'около 15 минути повече за настройка на партида',
+          after: ' спрямо Линия 01.',
+        },
+      },
       panel: {
         panelTitle: 'Интерактивен преглед',
         syntheticTag: 'Синтетични данни',
@@ -550,101 +526,69 @@ export const content: Record<Locale, SiteContent> = {
     approach: {
       title: 'За мен и подхода на работа',
       profile: {
-        before: 'Аз съм Светослав Георгиев — ',
+        before: 'Аз съм Светослав Георгиев. Имам ',
         highlight1: '8 години професионален опит като уеб разработчик',
-        middle: ' в софтуерна компания и ',
-        highlight2: '1 година практически опит в печатното и опаковъчното производство',
-        after: ' като машинен оператор. Този опит ми помага да свързвам изчистената софтуерна архитектура с начина, по който ежедневните операции реално създават данни.',
+        middle: ' и ',
+        highlight2: 'практически опит като машинен оператор',
+        after: ' в печатното и опаковъчното производство.',
       },
+      profileDetail:
+        'Тази комбинация ми помага да разбирам както техническата страна на разработката, така и ежедневните предизвикателства при събирането, обработката и използването на производствени данни.',
       phasesTitle: 'Фази на сътрудничество',
       phases: [
         {
-          title: 'Първоначален обмен по имейл',
-          text: 'Кратък писмен преглед на целта, текущите файлове и дали специализиран уеб инструмент е подходящото решение.',
+          title: 'Първоначална оценка',
+          text: 'Обсъждаме по имейл вашата цел, наличните данни и работния процес. Ако съществуващите ви инструменти са достатъчни, ще ви го кажа още на този етап.',
         },
         {
           title: 'Диагностика и прототип',
-          text: 'Анализ на структурата на данните, избор на KPI, макети на ключови екрани и писмена спецификация.',
+          text: 'Анализирам структурата на данните, уточняваме ключовите показатели и подготвям прототип с писмена спецификация.',
         },
         {
-          title: 'Изработка по фиксиран обхват',
-          text: 'Изпълнение на MVP на ясни етапи, с прозрачен напредък и без неочаквано разширяване на обхвата.',
+          title: 'Разработка',
+          text: 'Изграждам системата на предварително договорени етапи, с ясен обхват, срокове и критерии за приемане.',
         },
         {
-          title: 'Предаване и опционална поддръжка',
-          text: 'Предаване с документация и опционална лека асинхронна поддръжка след старта.',
-        },
-      ],
-      capacityTitle: 'Защо един активен проект',
-      capacityItems: [
-        {
-          label: 'Капацитет',
-          text: '1 активен проект в даден момент (~40\u2060–\u206048\u00A0ч/месец паралелно с основната работа).',
-        },
-        {
-          label: 'Директна работа',
-          text: 'Работите директно с човека, който проектира и изгражда системата — без посредници и разделени приоритети.',
-        },
-        {
-          label: 'След старта',
-          text: 'Лека асинхронна поддръжка (до 3\u2060–\u20604\u00A0ч/месец, реакция 48\u2060–\u206072 работни часа) извън активния слот.',
+          title: 'Предаване и поддръжка',
+          text: 'Предаване на системата с документация и предварително договорени права за използване. Поддръжка по желание и по отделна уговорка.',
         },
       ],
-      ipTitle: 'Интелектуална собственост (IP)',
-      ipItems: [
+      benefitsTitle: 'Защо един активен проект',
+      benefits: [
         {
-          label: 'Foreground IP',
-          text: 'След 100% плащане изключителните права върху специфичната бизнес логика, конфигурации и визуализации преминават към вас.',
+          title: 'Фокус',
+          text: 'Поемам един развоен проект в даден момент, за да отделя необходимото внимание на вашия бизнес процес.',
         },
         {
-          label: 'Background IP',
-          text: 'Генеричното базово ядро и шаблоните остават моя собственост с безсрочен лиценз за ваше ползване.',
+          title: 'Директна комуникация',
+          text: 'Работите директно с човека, който анализира, проектира и изгражда системата.',
+        },
+        {
+          title: 'Поддръжка',
+          text: 'След предаването на системата е възможна ограничена платена асинхронна поддръжка по отделна уговорка.',
         },
       ],
       privacyTitle: 'Подход и поверителност',
       privacyItems: [
         {
-          title: 'Работа с AI',
-          text: 'AI инструменти и агенти ускоряват архитектурата, кода и тестовете — един разработчик доставя в срок и бюджет на малък екип.',
+          title: 'Разработка и отговорност',
+          text: 'Използвам AI инструменти за подпомагане на разработката и тестването. Архитектурните решения, окончателният преглед и отговорността за качеството остават мои.',
         },
         {
-          title: 'Бизнес планове и DPA',
-          text: 'Без обучение на модели върху данните и със споразумение за обработка на данни (DPA).',
-        },
-        {
-          title: 'Синтетични данни по подразбиране',
-          text: 'Работи се с обезличени структури и синтетични данни. Реални данни — само при изрична писмена GDPR / sub-processor клауза.',
-        },
-        {
-          title: '100% лична отговорност',
-          text: 'Архитектурата, финалният преглед и качеството са изцяло мои. Конкретните платформи се дават по имейл или в анекс.',
+          title: 'Работа с данни',
+          text: 'За демонстрации и разработка използвам синтетични данни по подразбиране. Обработката на реални клиентски данни се уточнява предварително и зависи от договорените условия за поверителност и сигурност.',
         },
       ],
     },
     contact: {
-      title: 'Етапи на работа и контакт',
-      stages: [
-        {
-          title: '1. Диагностика и прототип',
-          text: 'Анализ на изходни файлове и експорти, KPI, макет на ключови екрани и писмена спецификация.',
-        },
-        {
-          title: '2. MVP система',
-          text: 'Фиксиран обхват и плащане на етапи. Инвестицията е по оферта след диагностиката.',
-        },
-        {
-          title: '3. Опционална поддръжка',
-          text: 'Лека асинхронна поддръжка след старта, по отделна уговорка извън активния проект.',
-        },
-      ],
+      title: 'Контакт',
+      invitation:
+        'Имате конкретен бизнес процес или справка, които искате да подобрите? Опишете накратко задачата и данните, с които разполагате.',
       employmentNotice:
-        'Не търся трудова заетост. Наличен съм за 1 независим B2B аналитичен проект в даден момент.',
-      directNote:
-        'Пишете директно по имейл или се свържете през LinkedIn.',
+        'Не търся трудова заетост. Работя по един независим B2B проект в даден момент.',
       emailLabel: 'Имейл',
       linkedInLabel: 'LinkedIn',
       openLinkedIn: 'Към LinkedIn профила',
     },
-    footer: '© 2027 Светослав Георгиев. Статичен сайт — без бисквитки и без тракинг.',
   },
 };

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { siteConfig } from './config';
-import { content, type Locale } from './content';
+import { content, type HighlightedSegments, type Locale } from './content';
 import { DemoPanel } from './components/DemoPanel';
 import {
   IconExternalLink,
@@ -22,7 +22,31 @@ function getInitialLocale(): Locale {
   } catch {
     // Ignore storage access errors in restricted browsing modes.
   }
-  return 'en';
+
+  try {
+    const browserLanguage = window.navigator.language?.split('-')[0].toLowerCase();
+    return browserLanguage === 'bg' ? 'bg' : 'en';
+  } catch {
+    return 'en';
+  }
+}
+
+function HighlightedText({
+  before,
+  highlight1,
+  middle,
+  highlight2,
+  after,
+}: HighlightedSegments) {
+  return (
+    <>
+      {before}
+      <strong className="text-highlight">{highlight1}</strong>
+      {middle}
+      <strong className="text-highlight">{highlight2}</strong>
+      {after}
+    </>
+  );
 }
 
 export function App() {
@@ -32,7 +56,6 @@ export function App() {
   const mailtoHref = `mailto:${siteConfig.email}?subject=${encodeURIComponent(
     siteConfig.emailSubject[locale],
   )}`;
-  const legalNote = siteConfig.legalNote[locale].trim();
 
   useEffect(() => {
     document.documentElement.lang = locale;
@@ -102,16 +125,12 @@ export function App() {
           <div className="container">
             <div className="hero-meta">
               <span className="eyebrow">{t.hero.eyebrow}</span>
-              <span className="status-badge">
-                <span className="status-dot" aria-hidden="true" />
-                {siteConfig.availabilityBadge[locale]}
-              </span>
             </div>
             <h1 className="hero-title">{t.hero.headline}</h1>
-            <p className="hero-subtitle">{t.hero.subtitle}</p>
+            <p className="hero-subtitle">{t.hero.mission}</p>
+            <p className="hero-industries">{t.hero.industries}</p>
             <div className="hero-actions">
-              <a className="btn-primary" href="#contact">
-                <IconMail size={16} />
+              <a className="btn-primary" href="#demo">
                 {t.hero.cta}
               </a>
             </div>
@@ -211,6 +230,12 @@ export function App() {
                   <p className="card-text">{block.text}</p>
                 </article>
               ))}
+              <article className="summary-item">
+                <h3 className="summary-title">{t.demo.insight.title}</h3>
+                <p className="card-text">
+                  <HighlightedText {...t.demo.insight.text} />
+                </p>
+              </article>
             </div>
 
             <DemoPanel copy={t.demo.panel} locale={locale} />
@@ -222,16 +247,9 @@ export function App() {
           <div className="container">
             <h2 className="section-title">{t.approach.title}</h2>
             <p className="prose-lead">
-              {t.approach.profile.before}
-              <strong className="profile-highlight">
-                {t.approach.profile.highlight1}
-              </strong>
-              {t.approach.profile.middle}
-              <strong className="profile-highlight">
-                {t.approach.profile.highlight2}
-              </strong>
-              {t.approach.profile.after}
+              <HighlightedText {...t.approach.profile} />
             </p>
+            <p className="prose-lead">{t.approach.profileDetail}</p>
 
             <h3 className="subsection-title">{t.approach.phasesTitle}</h3>
             <ol className="phases-strip">
@@ -243,30 +261,15 @@ export function App() {
               ))}
             </ol>
 
-            <div className="grid-2 info-grid">
-              <article className="info-block">
-                <h3 className="card-title">{t.approach.capacityTitle}</h3>
-                <ul className="info-list">
-                  {t.approach.capacityItems.map((item) => (
-                    <li key={item.label} className="card-text">
-                      <strong className="info-label">{item.label}:</strong>{' '}
-                      {item.text}
-                    </li>
-                  ))}
-                </ul>
-              </article>
-              <article className="info-block">
-                <h3 className="card-title">{t.approach.ipTitle}</h3>
-                <ul className="info-list">
-                  {t.approach.ipItems.map((item) => (
-                    <li key={item.label} className="card-text">
-                      <strong className="info-label">{item.label}:</strong>{' '}
-                      {item.text}
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            </div>
+            <h3 className="subsection-title">{t.approach.benefitsTitle}</h3>
+            <ul className="grid-3 benefits-grid">
+              {t.approach.benefits.map((benefit) => (
+                <li key={benefit.title}>
+                  <h4 className="phase-title">{benefit.title}</h4>
+                  <p className="card-text">{benefit.text}</p>
+                </li>
+              ))}
+            </ul>
 
             <article className="privacy-box">
               <h3 className="card-title privacy-title">
@@ -285,36 +288,20 @@ export function App() {
           </div>
         </section>
 
-        {/* Section 6: Stages, availability & contact */}
+        {/* Section 6: Contact */}
         <section id="contact" className="section section-alt">
           <div className="container">
             <h2 className="section-title">{t.contact.title}</h2>
 
-            <div className="grid-3 stages-grid">
-              {t.contact.stages.map((stage) => (
-                <article key={stage.title} className="card">
-                  <h3 className="card-title">{stage.title}</h3>
-                  <p className="card-text">{stage.text}</p>
-                </article>
-              ))}
-            </div>
-
             <div className="contact-panel">
-              <div className="contact-status">
-                <span className="status-badge">
-                  <span className="status-dot" aria-hidden="true" />
-                  {siteConfig.availabilityDetail[locale]}
-                </span>
-                <p className="employment-notice">{t.contact.employmentNotice}</p>
-                <p className="card-text">{t.contact.directNote}</p>
-              </div>
+              <p className="contact-invitation">{t.contact.invitation}</p>
 
               <div className="contact-channels">
                 <div className="channel-row">
                   <span className="channel-label">{t.contact.emailLabel}</span>
                   <a className="channel-value" href={mailtoHref}>
                     <IconMail size={16} />
-                    {siteConfig.email}
+                    <span>{siteConfig.email}</span>
                   </a>
                 </div>
 
@@ -331,6 +318,7 @@ export function App() {
                   </a>
                 </div>
               </div>
+              <p className="employment-notice">{t.contact.employmentNotice}</p>
             </div>
           </div>
         </section>
@@ -338,8 +326,7 @@ export function App() {
 
       <footer className="site-footer">
         <div className="container footer-inner">
-          <p>{t.footer}</p>
-          {legalNote ? <p className="footer-legal">{legalNote}</p> : null}
+          <p>© {new Date().getFullYear()} {t.brandName}</p>
         </div>
       </footer>
     </>
