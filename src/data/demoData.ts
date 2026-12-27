@@ -24,36 +24,37 @@ export interface DemoFilter {
 export interface SubPeriodStat {
   subPeriod: DemoSubPeriod;
   period: DemoPeriod;
-  units: number;
-  weightedRate: number;
-  weightedTarget: number;
+  units: number | null;
+  weightedRate: number | null;
+  weightedTarget: number | null;
+  variancePct: number | null;
   count: number;
 }
 
 export interface GroupStat {
   group: DemoGroup;
-  units: number;
-  weightedRate: number;
-  weightedTarget: number;
-  setupSharePct: number;
+  units: number | null;
+  weightedRate: number | null;
+  weightedTarget: number | null;
+  setupSharePct: number | null;
   count: number;
 }
 
 export interface DemoTableRow extends DemoRecord {
-  actualRate: number;
-  variancePct: number;
-  isOnTarget: boolean;
+  actualRate: number | null;
+  variancePct: number | null;
+  isWithinTolerance: boolean | null;
 }
 
 export interface DemoSummary {
   totalCount: number;
-  totalUnits: number;
-  totalRunHours: number;
-  totalSetupHours: number;
-  weightedRate: number;
-  weightedTarget: number;
-  variancePct: number;
-  setupSharePct: number;
+  totalUnits: number | null;
+  totalRunHours: number | null;
+  totalSetupHours: number | null;
+  weightedRate: number | null;
+  weightedTarget: number | null;
+  variancePct: number | null;
+  setupSharePct: number | null;
   bySubPeriod: readonly SubPeriodStat[];
   byGroup: readonly GroupStat[];
   recentRows: readonly DemoTableRow[];
@@ -71,7 +72,7 @@ export const DEMO_SUB_PERIODS: readonly DemoSubPeriod[] = [
 export const DEMO_GROUPS: readonly DemoGroup[] = ['A', 'B', 'C'];
 export const DEMO_LINES: readonly DemoLine[] = ['L1', 'L2'];
 
-export const ON_TARGET_RATIO = 0.92;
+export const MIN_ACCEPTABLE_RATE_RATIO = 0.92;
 const RECENT_ROWS_LIMIT = 10;
 const BATCHES_PER_SLOT = 4;
 const GENERATOR_SEED = 20270415;
@@ -188,36 +189,106 @@ export function filterDemoData(
   });
 }
 
-function weightedMetrics(rows: readonly DemoRecord[]) {
-  let units = 0;
-  let runHours = 0;
-  let setupHours = 0;
-  let targetUnits = 0;
+function finiteOrNull(value: number): number | null {
+  return Number.isFinite(value) ? value : null;
+}
 
+function isNonNegative(value: number): boolean {
+  return Number.isFinite(value) && value >= 0;
+}
+
+function sumMetric(
+  rows: readonly DemoRecord[],
+  getValue: (row: DemoRecord) => number | null,
+): number | null {
+  let sum = 0;
+  let correction = 0;
   for (const row of rows) {
-    units += row.units;
-    runHours += row.runHours;
-    setupHours += row.setupHours;
-    targetUnits += row.targetRate * row.runHours;
+    const value = getValue(row);
+    if (value === null || !isNonNegative(value)) return null;
+    // Compensate for lost low bits when accumulating decimal input times.
+    const next = sum + value;
+    correction += sum >= value ? sum - next + value : value - next + sum;
+    sum = next;
   }
+  return finiteOrNull(sum + correction);
+}
 
-  const totalHours = runHours + setupHours;
-  const weightedRate = runHours > 0 ? units / runHours : 0;
-  const weightedTarget = runHours > 0 ? targetUnits / runHours : 0;
-  const setupSharePct = totalHours > 0 ? (setupHours / totalHours) * 100 : 0;
-  const variancePct =
-    weightedTarget > 0
-      ? ((weightedRate - weightedTarget) / weightedTarget) * 100
-      : 0;
+function targetVolume({ runHours, targetRate }: DemoRecord): number | null {
+  if (!isNonNegative(runHours)) return null;
+  if (runHours === 0) return 0;
+  return Number.isFinite(targetRate) && targetRate > 0
+    ? finiteOrNull(targetRate * runHours)
+    : null;
+}
+
+function quotient(numerator: number | null, denominator: number | null): number | null {
+  return numerator !== null && denominator !== null && denominator > 0
+    ? finiteOrNull(numerator / denominator)
+    : null;
+}
+
+function percentOf(part: number, whole: number): number | null {
+  // Scaling before division preserves exact half steps in the displayed percentage.
+  const scaledPart = part * 100;
+  return finiteOrNull(Number.isFinite(scaledPart) ? scaledPart / whole : (part / whole) * 100);
+}
+
+function varianceFromTarget(units: number, targetUnits: number | null): number | null {
+  return targetUnits !== null && targetUnits > 0
+    ? percentOf(units - targetUnits, targetUnits)
+    : null;
+}
+
+function decimalParts(value: number) {
+  const [mantissa, exponent = '0'] = value.toString().split('e');
+  const [whole, fraction = ''] = mantissa.split('.');
+  return {
+    coefficient: BigInt(whole + fraction),
+    exponent: Number(exponent) - fraction.length,
+  };
+}
+
+function meetsMinimumRate(row: DemoRecord): boolean {
+  // Compare decimal quantities exactly, including values written in scientific notation.
+  const units = decimalParts(row.units);
+  const hours = decimalParts(row.runHours);
+  const target = decimalParts(row.targetRate);
+  const ratio = decimalParts(MIN_ACCEPTABLE_RATE_RATIO);
+  const requiredUnits = hours.coefficient * target.coefficient * ratio.coefficient;
+  const exponentDifference = units.exponent - (hours.exponent + target.exponent + ratio.exponent);
+  const scale = 10n ** BigInt(Math.abs(exponentDifference));
+
+  return exponentDifference < 0
+    ? units.coefficient >= requiredUnits * scale
+    : units.coefficient * scale >= requiredUnits;
+}
+
+function weightedMetrics(rows: readonly DemoRecord[]) {
+  const units = sumMetric(rows, (row) => row.units);
+  const runHours = sumMetric(rows, (row) => row.runHours);
+  const setupHours = sumMetric(rows, (row) => row.setupHours);
+  const targetUnits = sumMetric(rows, targetVolume);
+  const weightedRate = rows.some((row) => row.runHours === 0 && row.units > 0)
+    ? null
+    : quotient(units, runHours);
+  const weightedTarget = quotient(targetUnits, runHours);
+  const totalHours = runHours !== null && setupHours !== null
+    ? finiteOrNull(runHours + setupHours)
+    : null;
 
   return {
     units,
-    runHours: round(runHours, 1),
-    setupHours: round(setupHours, 2),
-    weightedRate: Math.round(weightedRate),
-    weightedTarget: Math.round(weightedTarget),
-    setupSharePct: round(setupSharePct, 1),
-    variancePct: round(variancePct, 1),
+    runHours,
+    setupHours,
+    weightedRate,
+    weightedTarget,
+    setupSharePct: setupHours !== null && totalHours !== null && totalHours > 0
+      ? percentOf(setupHours, totalHours)
+      : null,
+    variancePct: units !== null && weightedRate !== null && weightedTarget !== null
+      ? varianceFromTarget(units, targetUnits)
+      : null,
   };
 }
 
@@ -241,6 +312,7 @@ export function computeDemoSummary(records: readonly DemoRecord[]): DemoSummary 
       units: m.units,
       weightedRate: m.weightedRate,
       weightedTarget: m.weightedTarget,
+      variancePct: m.variancePct,
       count: bucket.length,
     };
   });
@@ -270,16 +342,16 @@ export function computeDemoSummary(records: readonly DemoRecord[]): DemoSummary 
     .sort((a, b) => b.id.localeCompare(a.id))
     .slice(0, RECENT_ROWS_LIMIT)
     .map((row) => {
-      const actualRate = Math.round(row.units / row.runHours);
-      const variancePct = round(
-        ((actualRate - row.targetRate) / row.targetRate) * 100,
-        1,
-      );
+      const actualRate = isNonNegative(row.units) && isNonNegative(row.runHours)
+        ? quotient(row.units, row.runHours)
+        : null;
+      const expectedUnits = targetVolume(row);
+      const canEvaluate = actualRate !== null && expectedUnits !== null && expectedUnits > 0;
       return {
         ...row,
         actualRate,
-        variancePct,
-        isOnTarget: row.units / row.runHours >= ON_TARGET_RATIO * row.targetRate,
+        variancePct: canEvaluate ? varianceFromTarget(row.units, expectedUnits) : null,
+        isWithinTolerance: canEvaluate ? meetsMinimumRate(row) : null,
       };
     });
 

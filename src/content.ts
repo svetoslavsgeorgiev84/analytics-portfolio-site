@@ -39,6 +39,7 @@ export interface DemoPanelCopy {
   countSeparator: string;
   countSuffix: string;
   emptyState: string;
+  noData: string;
   kpi: {
     volumeLabel: string;
     volumeUnit: string;
@@ -82,8 +83,9 @@ export interface DemoPanelCopy {
     ratePerHour: string;
     status: string;
     minutesUnit: string;
-    onTarget: string;
-    review: string;
+    withinTolerance: string;
+    needsReview: string;
+    toleranceLegend: (threshold: string) => string;
   };
 }
 
@@ -256,6 +258,7 @@ export const content: Record<Locale, SiteContent> = {
         countSeparator: 'of',
         countSuffix: 'batches',
         emptyState: 'No batches match the current filters.',
+        noData: 'No data',
         kpi: {
           volumeLabel: 'Total volume',
           volumeUnit: 'units',
@@ -268,8 +271,8 @@ export const content: Record<Locale, SiteContent> = {
           hoursUnit: 'h',
         },
         subPeriodChart: {
-          title: 'Weighted speed by sub-period (P1–P6)',
-          ariaLabel: 'Column chart comparing weighted output speed and target rate across sub-periods P1 to P6',
+          title: 'Weighted speed by sub-period',
+          ariaLabel: 'Column chart comparing weighted production rate with target rate by sub-period.',
           periodALegend: 'Period A',
           periodBLegend: 'Period B',
           targetLegend: 'Target rate',
@@ -280,8 +283,8 @@ export const content: Record<Locale, SiteContent> = {
           targetLabel: 'Target',
         },
         groupChart: {
-          title: 'Performance by group (A–C)',
-          ariaLabel: 'Horizontal bars showing weighted speed versus target rate, setup share, and volume for groups A, B, and C',
+          title: 'Performance by group',
+          ariaLabel: 'Weighted production rate versus target, setup time share and volume by product group.',
           targetLegend: 'Vertical marker = target rate',
           setupLabel: 'Setup',
           volumeLabel: 'Volume',
@@ -299,8 +302,9 @@ export const content: Record<Locale, SiteContent> = {
           ratePerHour: 'Rate / h',
           status: 'Status',
           minutesUnit: 'min',
-          onTarget: 'On target',
-          review: 'Review',
+          withinTolerance: 'Within tolerance',
+          needsReview: 'Needs review',
+          toleranceLegend: (threshold) => `Within tolerance — at least ${threshold} of the target rate achieved.`,
         },
       },
     },
@@ -475,6 +479,7 @@ export const content: Record<Locale, SiteContent> = {
         countSeparator: 'от',
         countSuffix: 'партиди',
         emptyState: 'Няма партиди за избраните филтри.',
+        noData: 'Няма данни',
         kpi: {
           volumeLabel: 'Общ обем',
           volumeUnit: 'единици',
@@ -487,8 +492,8 @@ export const content: Record<Locale, SiteContent> = {
           hoursUnit: 'ч',
         },
         subPeriodChart: {
-          title: 'Претеглена скорост по подпериоди (P1–P6)',
-          ariaLabel: 'Колонна графика, сравняваща претеглената скорост и целевата скорост по подпериоди от P1 до P6',
+          title: 'Претеглена скорост по подпериоди',
+          ariaLabel: 'Колонна графика, сравняваща претеглената производствена скорост с целевата скорост по подпериоди.',
           periodALegend: 'Период A',
           periodBLegend: 'Период B',
           targetLegend: 'Целева скорост',
@@ -499,8 +504,8 @@ export const content: Record<Locale, SiteContent> = {
           targetLabel: 'Цел',
         },
         groupChart: {
-          title: 'Резултати по групи (A–C)',
-          ariaLabel: 'Хоризонтални ленти с претеглена скорост спрямо целта, дял настройки и обем за групи A, B и C',
+          title: 'Резултати по групи',
+          ariaLabel: 'Претеглена скорост спрямо целта, дял на настройките и обем по продуктови групи.',
           targetLegend: 'Вертикална черта = целева скорост',
           setupLabel: 'Настройки',
           volumeLabel: 'Обем',
@@ -518,8 +523,9 @@ export const content: Record<Locale, SiteContent> = {
           ratePerHour: 'Скор. / ч',
           status: 'Статус',
           minutesUnit: 'мин',
-          onTarget: 'В норма',
-          review: 'Преглед',
+          withinTolerance: 'В норма',
+          needsReview: 'За преглед',
+          toleranceLegend: (threshold) => `В норма — постигнати поне ${threshold} от целевата скорост.`,
         },
       },
     },

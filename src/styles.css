@@ -1038,6 +1038,10 @@ button:focus-visible {
   overflow: hidden;
 }
 
+.dp-panel.is-expanded .dp-table-card {
+  flex-shrink: 0;
+}
+
 .dp-table-toggle {
   width: 100%;
   display: flex;
@@ -1082,6 +1086,10 @@ button:focus-visible {
 
 .dp-table-chevron.is-open {
   transform: rotate(180deg);
+}
+
+.dp-table-legend {
+  padding: 8px 16px;
 }
 
 .dp-table-wrap {
