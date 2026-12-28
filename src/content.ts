@@ -62,6 +62,15 @@ export interface DemoPanelCopy {
     unitsLabel: string;
     rateLabel: string;
     targetLabel: string;
+    spokenRateUnit: string;
+    notApplicable: string;
+    describe: (metrics: {
+      rate: string;
+      target: string;
+      variance: string;
+      volume: string;
+      count: string;
+    }) => string;
   };
   groupChart: {
     title: string;
@@ -276,11 +285,15 @@ export const content: Record<Locale, SiteContent> = {
           periodALegend: 'Period A',
           periodBLegend: 'Period B',
           targetLegend: 'Target rate',
-          readoutHint: 'Hover, tap, or focus a column to inspect values.',
+          readoutHint: 'Hover or focus a column to preview. Press to select or deselect.',
           batchesLabel: 'batches',
           unitsLabel: 'units',
           rateLabel: 'Rate',
           targetLabel: 'Target',
+          spokenRateUnit: 'units per hour',
+          notApplicable: 'not applicable',
+          describe: ({ rate, target, variance, volume, count }) =>
+            `Weighted production rate: ${rate}. Weighted target rate: ${target}. Deviation: ${variance}. Volume: ${volume}. Number of batches: ${count}.`,
         },
         groupChart: {
           title: 'Performance by group',
@@ -497,11 +510,15 @@ export const content: Record<Locale, SiteContent> = {
           periodALegend: 'Период A',
           periodBLegend: 'Период B',
           targetLegend: 'Целева скорост',
-          readoutHint: 'Посочете, докоснете или фокусирайте колона за детайли.',
+          readoutHint: 'Посочете или фокусирайте колона за преглед. Натиснете за избор или отказ.',
           batchesLabel: 'партиди',
           unitsLabel: 'единици',
           rateLabel: 'Скорост',
           targetLabel: 'Цел',
+          spokenRateUnit: 'единици на час',
+          notApplicable: 'неприложимо',
+          describe: ({ rate, target, variance, volume, count }) =>
+            `Претеглена производствена скорост: ${rate}. Претеглена целева скорост: ${target}. Отклонение: ${variance}. Обем: ${volume}. Брой партиди: ${count}.`,
         },
         groupChart: {
           title: 'Резултати по групи',
