@@ -2,6 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import { siteConfig } from './config';
 import { content, type HighlightedSegments, type Locale } from './content';
 import { DemoPanel } from './components/DemoPanel';
+import { PrivacyDialog } from './components/PrivacyDialog';
 import {
   IconExternalLink,
   IconLayers,
@@ -195,9 +196,21 @@ function HighlightedText({
 export function App() {
   const [locale, setLocale] = useState<Locale>(getInitialLocale);
   const headerRef = useRef<HTMLElement>(null);
-  const fullscreenNavigation = useRef<{ open: () => void; close: () => boolean } | null>(null);
-  const rememberFullscreenVisit = useCallback(() => fullscreenNavigation.current?.open(), []);
-  const restoreFullscreenVisit = useCallback(() => fullscreenNavigation.current?.close() ?? false, []);
+  const modalNavigation = useRef<{ open: () => void; close: () => boolean } | null>(null);
+  const rememberModalVisit = useCallback(() => modalNavigation.current?.open(), []);
+  const restoreModalVisit = useCallback(() => modalNavigation.current?.close() ?? false, []);
+  const closingPrivacyTrigger = useRef<HTMLButtonElement | null>(null);
+
+  function closePrivacyVisit(dialog: HTMLDialogElement, trigger: HTMLButtonElement) {
+    // Native close can return focus synchronously before the history visit resumes.
+    closingPrivacyTrigger.current = trigger;
+    try {
+      dialog.close();
+    } finally {
+      closingPrivacyTrigger.current = null;
+    }
+    return restoreModalVisit();
+  }
 
   const t = content[locale];
   const emailBreak = siteConfig.email.lastIndexOf('@');
@@ -416,7 +429,8 @@ export function App() {
       if (!pending) rememberSettledPosition();
     }, listener);
     document.addEventListener('focusin', (event) => {
-      if (pending && !modalIsOpen() && event.target !== getFragmentTarget(pending.hash)) {
+      if (pending && !modalIsOpen() && event.target !== closingPrivacyTrigger.current
+        && event.target !== getFragmentTarget(pending.hash)) {
         cancelRestoration();
       }
     }, listener);
@@ -445,6 +459,10 @@ export function App() {
       if (pending?.hash === hash) {
         // The fragment scroll can run after popstate and its animation frames.
         pending.awaitingHashChange = false;
+        const privacy = document.querySelector<HTMLDialogElement>('.privacy-dialog:modal');
+        if (privacy && !privacy.contains(document.activeElement)) {
+          privacy.querySelector('h2')?.focus({ preventScroll: true });
+        }
         restoreVisit();
       } else {
         rememberSettledPosition(true);
@@ -452,7 +470,7 @@ export function App() {
       anchorHash = null;
     }, listener);
 
-    fullscreenNavigation.current = {
+    modalNavigation.current = {
       open: () => {
         opened = { href: window.location.href, id: currentEntry()?.id, traversalCount };
       },
@@ -468,7 +486,7 @@ export function App() {
           cancelRestoration();
           return false;
         }
-        // After the inline panel returns, the current entry owns focus and position.
+        // After the modal closes, the current entry owns focus and position.
         pending ??= { hash: window.location.hash, entry, restorePosition: false, awaitingHashChange: false };
         queueRestoration();
         return true;
@@ -481,7 +499,7 @@ export function App() {
       controller.abort();
       layoutObserver?.disconnect();
       visits.clear();
-      fullscreenNavigation.current = null;
+      modalNavigation.current = null;
     };
   }, []);
 
@@ -669,8 +687,8 @@ export function App() {
             <DemoPanel
               copy={t.demo.panel}
               locale={locale}
-              onFullscreenOpen={rememberFullscreenVisit}
-              onFullscreenClose={restoreFullscreenVisit}
+              onFullscreenOpen={rememberModalVisit}
+              onFullscreenClose={restoreModalVisit}
             />
           </div>
         </section>
@@ -764,6 +782,12 @@ export function App() {
       <footer className="site-footer">
         <div className="container footer-inner">
           <p>© {new Date().getFullYear()} {t.brandName}</p>
+          <PrivacyDialog
+            copy={t.privacy}
+            name={t.brandName}
+            onOpen={rememberModalVisit}
+            onClose={closePrivacyVisit}
+          />
         </div>
       </footer>
     </>

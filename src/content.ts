@@ -10,6 +10,19 @@ export interface TitledItem {
   text: string;
 }
 
+export interface PrivacyCopy {
+  title: string;
+  close: string;
+  intro: string;
+  visiting: TitledItem;
+  hostingBeforeLink: string;
+  hostingLink: string;
+  language: TitledItem;
+  contact: TitledItem;
+  firstInquiry: string;
+  inquiriesTitle: string;
+}
+
 export interface HighlightedSegments {
   before: string;
   highlight1: string;
@@ -161,10 +174,32 @@ export interface SiteContent {
     linkedInLabel: string;
     openLinkedIn: string;
   };
+  privacy: PrivacyCopy;
 }
 
 export const content: Record<Locale, SiteContent> = {
   en: {
+    privacy: {
+      title: 'Privacy',
+      close: 'Close',
+      intro: 'This website is the personal professional portfolio of Svetoslav Georgiev. The interactive demonstration uses entirely synthetic data.',
+      visiting: {
+        title: 'Visiting the website',
+        text: 'This website does not use its own cookies, advertising technologies, or tools that track visitor behaviour.',
+      },
+      hostingBeforeLink: 'The website is hosted on GitHub Pages. GitHub logs and stores visitors’ IP addresses for security purposes. For more information, please refer to the ',
+      hostingLink: 'GitHub Privacy Statement',
+      language: {
+        title: 'Language preferences',
+        text: 'When you select a language, your preference is stored locally in your browser for future visits. You can change it on the website or remove it through your browser settings.',
+      },
+      contact: {
+        title: 'Contact',
+        text: 'If you contact me by email or through LinkedIn, the information you provide is used to review your inquiry and communicate with you. The respective communication services also have their own privacy policies.',
+      },
+      firstInquiry: 'For an initial inquiry, a brief description of the challenge and the type of data available is sufficient. Please do not send confidential business information, production documents, or personal data belonging to third parties.',
+      inquiriesTitle: 'Privacy inquiries',
+    },
     meta: {
       title: 'Svetoslav Georgiev — B2B Analytics Systems',
       description:
@@ -390,6 +425,27 @@ export const content: Record<Locale, SiteContent> = {
     },
   },
   bg: {
+    privacy: {
+      title: 'Поверителност',
+      close: 'Затвори',
+      intro: 'Този сайт е лично професионално портфолио на Светослав Георгиев. Интерактивната демонстрация използва изцяло синтетични данни.',
+      visiting: {
+        title: 'Посещение на сайта',
+        text: 'Сайтът не използва собствени бисквитки, рекламни технологии или инструменти за проследяване на поведението на посетителите.',
+      },
+      hostingBeforeLink: 'Сайтът се хоства чрез GitHub Pages. За целите на сигурността GitHub записва и съхранява IP адресите на посетителите. Повече информация можете да намерите в ',
+      hostingLink: 'Декларацията за поверителност на GitHub',
+      language: {
+        title: 'Езикови предпочитания',
+        text: 'При избор на език предпочитанието ви се запазва локално в браузъра, за да бъде използвано при следващо посещение. Можете да го промените от сайта или да го премахнете чрез настройките на браузъра.',
+      },
+      contact: {
+        title: 'Контакт',
+        text: 'При контакт по имейл или чрез LinkedIn предоставената от вас информация се използва за разглеждане на запитването и последваща комуникация. За съответните комуникационни услуги се прилагат и техните собствени правила за поверителност.',
+      },
+      firstInquiry: 'При първоначално запитване е достатъчно да опишете накратко задачата и вида на данните, с които разполагате. Моля, не изпращайте поверителна фирмена информация, производствени документи или лични данни на трети лица.',
+      inquiriesTitle: 'Въпроси относно поверителността',
+    },
     meta: {
       title: 'Светослав Георгиев — B2B аналитични системи',
       description:
