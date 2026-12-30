@@ -5,8 +5,6 @@ export interface SiteConfig {
   email: string;
   linkedInUrl: string;
   emailSubject: LocalizedText;
-  /** Optional footer line (e.g., legal/registration note). Hidden when empty. */
-  legalNote: LocalizedText;
 }
 
 export const siteConfig: SiteConfig = {
@@ -16,9 +14,5 @@ export const siteConfig: SiteConfig = {
   emailSubject: {
     en: 'B2B analytics project inquiry',
     bg: 'Запитване за B2B аналитичен проект',
-  },
-  legalNote: {
-    en: '',
-    bg: '',
   },
 };

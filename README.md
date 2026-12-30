@@ -39,6 +39,7 @@ It does not require an application backend.
 | --- | --- |
 | `src/App.tsx` | Page structure, navigation, language selection, and focus management |
 | `src/components/DemoPanel.tsx` | Interactive production analytics demonstration |
+| `src/components/Icons.tsx` | Inline SVG UI icon components |
 | `src/components/PrivacyDialog.tsx` | Bilingual privacy notice and modal interaction |
 | `src/content.ts` | English and Bulgarian website content |
 | `src/config.ts` | Public site and contact values, including localized email subjects |
